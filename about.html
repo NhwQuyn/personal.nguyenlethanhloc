@@ -649,21 +649,26 @@
 
 </section>
 
-    <!-- 08. BANKING -->
+  
+<!-- 08. BANKING -->
 
-    <section id="banking">
+<section id="banking">
 
-        <div class="section-heading reveal">
-            <p class="section-label">07 / BANKING DETAILS</p>
+    <div class="section-heading reveal">
+        <p class="section-label">07 / BANKING DETAILS</p>
 
-            <h2 class="section-title">
-                BANKING <span>INFORMATION</span>
-            </h2>
+        <h2 class="section-title">
+            BANKING <span>INFORMATION</span>
+        </h2>
 
-            <p class="section-description">
-                Thông tin tài khoản ngân hàng.
-            </p>
-        </div>
+        <p class="section-description">
+            Thông tin tài khoản ngân hàng.
+        </p>
+    </div>
+
+    <div class="banking-list">
+
+        <!-- VIETCOMBANK -->
 
         <div class="banking-card reveal">
 
@@ -711,7 +716,6 @@
                 type="button"
                 class="banking-copy-btn"
                 id="copyBankingBtn"
-                aria-label="Sao chép toàn bộ thông tin ngân hàng"
             >
                 <i class="fa-regular fa-copy"></i>
                 <span>SAO CHÉP</span>
@@ -726,7 +730,72 @@
 
         </div>
 
-    </section>
+
+        <!-- MB BANK -->
+
+        <div class="banking-card reveal">
+
+            <div class="banking-header">
+
+                <div class="banking-logo-wrap">
+                    <img
+                        class="banking-logo"
+                        src="https://upload.wikimedia.org/wikipedia/commons/1/12/MB_new_logo.png"
+                        alt="MB Bank logo"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="banking-brand">
+                    <h3>MB BANK</h3>
+                    <p>PERSONAL BANKING</p>
+                </div>
+
+            </div>
+
+            <div class="banking-divider"></div>
+
+            <div class="banking-detail">
+                <span class="banking-label">
+                    SỐ TÀI KHOẢN (STK)
+                </span>
+
+                <p class="banking-value" id="mbBankAccountNumber">
+                    YOUR_MB_ACCOUNT_NUMBER
+                </p>
+            </div>
+
+            <div class="banking-detail">
+                <span class="banking-label">
+                    CHỦ TÀI KHOẢN (CTK)
+                </span>
+
+                <p class="banking-value" id="mbBankAccountHolder">
+                    YOUR_ACCOUNT_HOLDER
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="banking-copy-btn"
+                id="copyMBBankingBtn"
+            >
+                <i class="fa-regular fa-copy"></i>
+                <span>SAO CHÉP</span>
+            </button>
+
+            <p
+                class="banking-copy-status"
+                id="mbBankingCopyStatus"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    </div>
+
+</section>
 
 
     <!-- 09. MY HOMETOWN -->
