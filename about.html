@@ -1,1 +1,2054 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041326">
+<meta name="description" content="About Nguyen Le Thanh Loc - Personal Profile">
+<title>About Me | Nguyen Le Thanh Loc</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg: #041326;
+    --bg2: #061b32;
+    --card: rgba(9, 35, 59, .78);
+    --cyan: #71d5ff;
+    --blue: #087dbb;
+    --white: #ffffff;
+    --muted: #9db2c6;
+    --border: rgba(113, 213, 255, .15);
+    --glow: 0 0 25px rgba(0, 170, 255, .12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+body.modal-open { overflow: hidden; }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button { font: inherit; }
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(0, 119, 190, .10);
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    top: -150px;
+    left: -150px;
+}
+
+.glow-two {
+    right: -200px;
+    top: 55%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: rgba(3, 17, 32, .96);
+    border-right: 1px solid var(--border);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: .35s ease;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 45px;
+}
+
+.logo span { color: white; }
+
+.nav-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #64849e;
+    margin: 0 0 15px 12px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a i {
+    width: 24px;
+    margin-right: 8px;
+    color: var(--cyan);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    background: rgba(38, 154, 216, .14);
+    box-shadow: inset 3px 0 var(--cyan);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.sidebar-bottom p {
+    color: #68839b;
+    font-size: 10px;
+    text-align: center;
+}
+
+.home-link {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--cyan);
+    font-size: 12px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.home-link:hover {
+    background: rgba(113, 213, 255, .12);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    padding: 35px 6%;
+}
+
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #071e35;
+    color: var(--cyan);
+    z-index: 1100;
+    cursor: pointer;
+}
+
+/* SECTION COMMON */
+
+section {
+    padding: 85px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 25px;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.section-title span { color: var(--cyan); }
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 650px;
+}
+
+.section-heading { margin-bottom: 40px; }
+
+/* HERO / ABOUT ME */
+
+.hero {
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    padding-top: 35px;
+}
+
+.hero-content { flex: 1; }
+
+.hero-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    background: rgba(113, 213, 255, .05);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 900;
+    line-height: 1.13;
+    margin-bottom: 15px;
+}
+
+.hero h1 span { color: var(--cyan); }
+
+.hero-subtitle {
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 530px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 5px 25px rgba(8, 125, 187, .2);
+    border: 1px solid transparent;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--cyan);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 170, 255, .2);
+}
+
+/* DISCOVER MORE BUTTON */
+
+.discover-btn {
+    min-height: 46px;
+    padding: 13px 22px;
+    border: 1px solid rgba(113, 213, 255, .5);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #087dbb, #07558a);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 125, 187, .18);
+    transition: .3s ease;
+}
+
+.discover-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 170, 255, .25);
+    background: linear-gradient(135deg, #0b91d5, #0870aa);
+}
+
+.discover-btn i { transition: transform .3s ease; }
+
+.discover-btn:hover i { transform: translateX(5px); }
+
+/* PROFILE IMAGE GALLERY */
+
+.hero-image {
+    width: 280px;
+    height: 340px;
+    flex: 0 0 280px;
+    position: relative;
+    isolation: isolate;
+    transition: width .55s cubic-bezier(.2,.8,.2,1), flex-basis .55s cubic-bezier(.2,.8,.2,1);
+    animation: floating 5s ease-in-out infinite;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1px solid rgba(113, 213, 255, .35);
+    border-radius: 25px;
+    transform: rotate(5deg);
+}
+
+.hero-image-main {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 280px;
+    height: 340px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    z-index: 2;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), width .55s ease;
+}
+
+.hero-image-main img,
+.hero-image-secondary img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid rgba(113, 213, 255, .4);
+    box-shadow: 0 15px 55px rgba(0, 0, 0, .4);
+}
+
+.hero-image-main:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 7px;
+}
+
+.hero-image-secondary {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    width: 180px;
+    height: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-35px) scale(.86) rotate(7deg);
+    transform-origin: center;
+    z-index: 1;
+    transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1), visibility .6s;
+    pointer-events: none;
+}
+
+.hero-image-hint {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 8px 9px;
+    border: 1px solid rgba(113, 213, 255, .22);
+    border-radius: 9px;
+    background: rgba(2, 15, 29, .78);
+    color: #dff7ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.hero-image.expanded {
+    width: 470px;
+    flex-basis: 470px;
+}
+
+.hero-image.expanded .hero-image-main {
+    transform: translateX(0) scale(.96);
+    transform-origin: left center;
+}
+
+.hero-image.expanded .hero-image-secondary {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1) rotate(4deg);
+    pointer-events: auto;
+}
+
+.hero-image.expanded .hero-image-main .hero-image-hint { opacity: .65; }
+
+/* PERSONAL INFORMATION */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-card {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(113, 213, 255, .5);
+    box-shadow: var(--glow);
+}
+
+.info-card i {
+    font-size: 19px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MY STORY */
+
+.story-box {
+    background: linear-gradient(135deg, rgba(8, 55, 88, .65), rgba(5, 25, 44, .8));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.story-box p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.story-box p:last-child { margin-bottom: 0; }
+.story-box strong { color: var(--cyan); }
+
+/* INTERESTS */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.interest-card {
+    padding: 25px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: .35s;
+}
+
+.interest-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: var(--glow);
+}
+
+.interest-card i {
+    font-size: 27px;
+    color: var(--cyan);
+    margin-bottom: 20px;
+}
+
+.interest-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.interest-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* JOURNEY */
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    bottom: 5px;
+    width: 1px;
+    background: rgba(113, 213, 255, .3);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 35px 20px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.timeline-item h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* QUALITIES */
+
+.qualities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.quality-card {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.quality-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: var(--cyan);
+}
+
+.quality-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* GOALS */
+
+.goals-list {
+    display: grid;
+    gap: 13px;
+}
+
+.goal-item {
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.goal-item i {
+    color: var(--cyan);
+    font-size: 19px;
+    margin-top: 3px;
+}
+
+.goal-item h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.goal-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* BANKING */
+
+.banking-card {
+    position: relative;
+    max-width: 620px;
+    padding: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(113, 213, 255, .22);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(0, 104, 64, .20), transparent 42%),
+        linear-gradient(135deg, rgba(9, 35, 59, .96), rgba(4, 19, 38, .98));
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .20);
+    transition: .3s ease;
+}
+
+.banking-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(113, 213, 255, .48);
+    box-shadow: 0 18px 50px rgba(0, 130, 190, .13);
+}
+
+.banking-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.banking-logo-wrap {
+    width: 78px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.banking-logo {
+    display: block;
+    width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.banking-brand h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.3;
+}
+
+.banking-brand p {
+    color: #8fb0c8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.banking-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 22px;
+}
+
+.banking-detail { margin-bottom: 19px; }
+.banking-detail:last-of-type { margin-bottom: 25px; }
+
+.banking-label {
+    display: block;
+    color: #8fb0c8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.banking-value {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.banking-copy-btn {
+    width: 100%;
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(134, 196, 64, .55);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #087b4b, #006840);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.banking-copy-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #0a9259, #087b4b);
+    box-shadow: 0 8px 24px rgba(0, 104, 64, .25);
+}
+
+.banking-copy-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+.banking-copy-btn.copied {
+    background: #075c3b;
+    border-color: #58c995;
+}
+
+.banking-copy-status {
+    min-height: 20px;
+    margin-top: 10px;
+    color: #86c440;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* HUE */
+
+.hue-box {
+    position: relative;
+    padding: 35px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background:
+        linear-gradient(90deg, rgba(4, 19, 38, .96), rgba(4, 19, 38, .78)),
+        url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1200')
+        center/cover;
+}
+
+.hue-box h3 {
+    font-size: 25px;
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.hue-box p {
+    color: #d0deea;
+    font-size: 13px;
+    max-width: 650px;
+}
+
+/* THANK YOU */
+
+.thank-you {
+    text-align: center;
+    padding: 100px 20px;
+    border: none;
+}
+
+.thank-you .thank-icon {
+    font-size: 35px;
+    color: var(--cyan);
+    margin-bottom: 25px;
+}
+
+.thank-you h2 {
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.thank-you h2 span { color: var(--cyan); }
+
+.thank-you p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 auto 25px;
+    max-width: 550px;
+}
+
+.thank-you small {
+    color: #54728d;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 0;
+    color: #648099;
+    font-size: 11px;
+}
+
+footer span { color: var(--cyan); }
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* MUSIC QUESTION MODAL */
+
+.music-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 8, 18, .82);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.music-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.music-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 38px 30px 30px;
+    text-align: center;
+    border: 1px solid rgba(113, 213, 255, .35);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top, rgba(8, 125, 187, .2), transparent 55%),
+        linear-gradient(145deg, #09233b, #041326);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .5), 0 0 35px rgba(0, 150, 220, .12);
+    transform: translateY(25px) scale(.95);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.music-modal.show .music-modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.music-modal-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(113, 213, 255, .35);
+    border-radius: 50%;
+    background: rgba(113, 213, 255, .08);
+    color: var(--cyan);
+    font-size: 25px;
+    box-shadow: 0 0 30px rgba(0, 170, 255, .12);
+}
+
+.music-modal-label {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.music-modal-box h2 {
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.music-modal-box h2 span { color: var(--cyan); }
+
+.music-modal-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 27px;
+}
+
+.music-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.music-choice {
+    min-height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.music-choice:hover { transform: translateY(-3px); }
+
+.music-choice:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.music-choice-yes {
+    border: 1px solid #1596cb;
+    background: linear-gradient(135deg, #087dbb, #07558a);
+    color: white;
+}
+
+.music-choice-no {
+    border: 1px solid rgba(157, 178, 198, .3);
+    background: rgba(157, 178, 198, .08);
+    color: #c3d4e3;
+}
+
+.music-choice-no:hover {
+    background: rgba(157, 178, 198, .16);
+}
+
+.music-modal-note {
+    color: #648099;
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .main { padding: 30px 4%; }
+    .hero { gap: 35px; }
+
+    .hero-image {
+        width: 230px;
+        height: 290px;
+        flex-basis: 230px;
+    }
+
+    .hero-image-main {
+        width: 230px;
+        height: 290px;
+    }
+
+    .hero-image-secondary {
+        width: 155px;
+        height: 235px;
+    }
+
+    .hero-image.expanded {
+        width: 390px;
+        flex-basis: 390px;
+    }
+
+    .interest-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: block; }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 22px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 100px 0 55px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 35px;
+    }
+
+    .hero-image {
+        width: 190px;
+        height: 235px;
+        flex: 0 0 235px;
+        margin-left: 10px;
+    }
+
+    .hero-image-main {
+        width: 190px;
+        height: 235px;
+    }
+
+    .hero-image-secondary {
+        top: 10px;
+        width: 145px;
+        height: 210px;
+    }
+
+    .hero-image.expanded {
+        width: min(100%, 350px);
+        flex-basis: 235px;
+    }
+
+    .hero-image.expanded .hero-image-main {
+        width: 54%;
+        transform: none;
+    }
+
+    .hero-image.expanded .hero-image-secondary {
+        width: 42%;
+        right: 0;
+        transform: translateX(0) scale(1) rotate(4deg);
+    }
+
+    section { padding: 65px 0; }
+
+    .info-grid,
+    .qualities-grid { grid-template-columns: 1fr; }
+
+    .interest-grid { grid-template-columns: 1fr 1fr; }
+
+    .story-box,
+    .hue-box { padding: 23px; }
+
+    .banking-card { padding: 23px; }
+    .banking-value { font-size: 15px; }
+
+    .music-modal-box {
+        max-width: 380px;
+        padding: 32px 22px 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .interest-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+
+    .banking-header { gap: 12px; }
+
+    .banking-logo-wrap {
+        width: 68px;
+        height: 58px;
+    }
+
+    .banking-brand h3 { font-size: 16px; }
+
+    .music-modal-actions { gap: 9px; }
+    .music-choice { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="index.html#top" class="logo">
+        NL<span>TL.</span>
+    </a>
+
+    <p class="nav-title">MAIN MENU</p>
+
+    <nav class="nav-links">
+
+        <a href="index.html#top">
+            <i class="fa-solid fa-house"></i>
+            HOME
+        </a>
+
+        <a href="#about" class="active">
+            <i class="fa-solid fa-user"></i>
+            ABOUT ME
+        </a>
+
+        <a href="#information">
+            <i class="fa-solid fa-id-card"></i>
+            PERSONAL INFO
+        </a>
+
+        <a href="#story">
+            <i class="fa-solid fa-book-open"></i>
+            MY STORY
+        </a>
+
+        <a href="#interests">
+            <i class="fa-solid fa-heart"></i>
+            INTERESTS
+        </a>
+
+        <a href="#journey">
+            <i class="fa-solid fa-route"></i>
+            MY JOURNEY
+        </a>
+
+        <a href="#qualities">
+            <i class="fa-solid fa-star"></i>
+            QUALITIES
+        </a>
+
+        <a href="#goals">
+            <i class="fa-solid fa-bullseye"></i>
+            MY GOALS
+        </a>
+
+        <a href="#banking">
+            <i class="fa-solid fa-building-columns"></i>
+            BANKING
+        </a>
+
+        <a href="#hue">
+            <i class="fa-solid fa-location-dot"></i>
+            MY HOMETOWN
+        </a>
+
+        <a href="#thankyou">
+            <i class="fa-solid fa-heart"></i>
+            THANK YOU
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="#about" class="home-link" aria-label="Back to About Me">
+            <i class="fa-solid fa-arrow-left"></i>
+            BACK TO HOME
+        </a>
+
+        <p>© 2026 NGUYEN LE THANH LOC</p>
+
+    </div>
+
+</aside>
+
+<button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<!-- 01. ABOUT ME -->
+
+<section class="hero" id="about">
+
+    <div class="hero-content reveal">
+
+        <div class="hero-tag">
+            <i class="fa-solid fa-circle-user"></i>
+            &nbsp; GET TO KNOW ME
+        </div>
+
+        <h1>
+            ABOUT<br>
+            <span>ME.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            NGUYEN LE THANH LOC
+        </p>
+
+        <p class="hero-description">
+            Xin chào! Tôi là Nguyen Le Thanh Loc.
+            Tôi là người có niềm yêu thích với công nghệ
+            thông tin, thiết kế website và thế giới kỹ thuật số.
+            Đây là nơi tôi chia sẻ đôi nét về bản thân,
+            những điều tôi quan tâm và hành trình phát triển
+            của mình.
+        </p>
+
+        <button
+            type="button"
+            class="discover-btn"
+            id="discoverMoreBtn"
+        >
+            DISCOVER MORE
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+    <div class="hero-image reveal" id="heroImageGallery">
+
+        <button
+            class="hero-image-main"
+            id="heroImageToggle"
+            type="button"
+            aria-label="Mở ảnh thứ hai"
+            aria-expanded="false"
+            aria-controls="heroImageSecondary"
+        >
+            <img
+                src="https://cdn.upanhlaylink.com/i/7KlbleXR.jpeg"
+                alt="Ảnh đại diện Nguyen Le Thanh Loc"
+            >
+            <span class="hero-image-hint">
+                <i class="fa-solid fa-images"></i> CHẠM ĐỂ XEM THÊM
+            </span>
+        </button>
+
+        <div class="hero-image-secondary" id="heroImageSecondary" aria-hidden="true">
+            <img
+                src="https://cdn.upanhlaylink.com/i/b5T5RucF.jpeg"
+                alt="Ảnh thứ hai của Nguyen Le Thanh Loc"
+            >
+            <span class="hero-image-hint">
+                <i class="fa-solid fa-image"></i> ẢNH BỔ SUNG
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 02. PERSONAL INFORMATION -->
+
+<section id="information">
+
+    <div class="section-heading reveal">
+        <p class="section-label">01 / PERSONAL PROFILE</p>
+        <h2 class="section-title">PERSONAL <span>INFORMATION</span></h2>
+        <p class="section-description">
+            Một vài thông tin cơ bản giúp bạn hiểu rõ hơn về tôi.
+        </p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-user"></i>
+            <h3>FULL NAME</h3>
+            <p>Nguyen Le Thanh Loc</p>
+        </div>
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>LOCATION</h3>
+            <p>TP. Huế, Việt Nam</p>
+        </div>
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-laptop-code"></i>
+            <h3>MAIN INTEREST</h3>
+            <p>Information Technology</p>
+        </div>
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-globe"></i>
+            <h3>PERSONAL WEBSITE</h3>
+            <p>My Digital Space</p>
+        </div>
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-code"></i>
+            <h3>FIELD OF INTEREST</h3>
+            <p>Website & Programming</p>
+        </div>
+
+        <div class="info-card reveal">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>PERSONALITY</h3>
+            <p>Curious & Creative</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 03. MY STORY -->
+
+<section id="story">
+
+    <div class="section-heading reveal">
+        <p class="section-label">02 / MY BACKGROUND</p>
+        <h2 class="section-title">MY <span>STORY</span></h2>
+        <p class="section-description">
+            Những điều tạo nên con người và góc nhìn của tôi.
+        </p>
+    </div>
+
+    <div class="story-box reveal">
+
+        <p>
+            Xin chào, tôi là <strong>Nguyen Le Thanh Loc</strong>,
+            hiện đang sinh sống tại thành phố Huế, Việt Nam.
+        </p>
+
+        <p>
+            Tôi có sự quan tâm đặc biệt đến
+            <strong>công nghệ thông tin</strong>, nhất là
+            lĩnh vực thiết kế website, lập trình và giao diện
+            kỹ thuật số.
+        </p>
+
+        <p>
+            Tôi thích tìm hiểu cách các website được xây dựng,
+            cách những dòng mã tạo nên giao diện và cách
+            công nghệ có thể mang đến những trải nghiệm
+            thú vị cho người sử dụng.
+        </p>
+
+        <p>
+            Dù kiến thức hiện tại vẫn đang trong quá trình
+            hoàn thiện, tôi luôn mong muốn học hỏi thêm,
+            thử nghiệm những ý tưởng mới và từng bước
+            phát triển khả năng của bản thân.
+        </p>
+
+        <p>
+            Đối với tôi, mỗi sản phẩm được tạo ra đều là
+            một cơ hội để khám phá, trải nghiệm và trưởng thành.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 04. MY INTERESTS -->
+
+<section id="interests">
+
+    <div class="section-heading reveal">
+        <p class="section-label">03 / WHAT I LOVE</p>
+        <h2 class="section-title">MY <span>INTERESTS</span></h2>
+        <p class="section-description">
+            Những lĩnh vực và chủ đề mà tôi yêu thích,
+            quan tâm và muốn khám phá.
+        </p>
+    </div>
+
+    <div class="interest-grid">
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-code"></i>
+            <h3>Programming</h3>
+            <p>Tìm hiểu ngôn ngữ lập trình và cách xây dựng những sản phẩm kỹ thuật số.</p>
+        </div>
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-globe"></i>
+            <h3>Website Development</h3>
+            <p>Yêu thích thiết kế, phát triển và hoàn thiện những trang website cá nhân.</p>
+        </div>
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-palette"></i>
+            <h3>UI Design</h3>
+            <p>Quan tâm đến bố cục, màu sắc, hiệu ứng và trải nghiệm giao diện.</p>
+        </div>
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-robot"></i>
+            <h3>Artificial Intelligence</h3>
+            <p>Khám phá trí tuệ nhân tạo và những ứng dụng của công nghệ mới.</p>
+        </div>
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-camera"></i>
+            <h3>Digital Creativity</h3>
+            <p>Sáng tạo nội dung và khám phá những ý tưởng trong thế giới kỹ thuật số.</p>
+        </div>
+
+        <div class="interest-card reveal">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Learning</h3>
+            <p>Tìm kiếm kiến thức mới và không ngừng mở rộng hiểu biết của bản thân.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 05. MY JOURNEY -->
+
+<section id="journey">
+
+    <div class="section-heading reveal">
+        <p class="section-label">04 / DEVELOPMENT</p>
+        <h2 class="section-title">MY <span>JOURNEY</span></h2>
+        <p class="section-description">
+            Hành trình tìm hiểu và phát triển niềm đam mê
+            với công nghệ thông tin.
+        </p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <h3><i class="fa-solid fa-lightbulb"></i> &nbsp; Discovering Technology</h3>
+            <p>Bắt đầu quan tâm đến máy tính, internet và những ứng dụng của công nghệ trong cuộc sống.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3><i class="fa-solid fa-code"></i> &nbsp; Exploring Programming</h3>
+            <p>Tìm hiểu HTML, CSS, JavaScript và những kiến thức nền tảng về lập trình website.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3><i class="fa-solid fa-display"></i> &nbsp; Building Personal Projects</h3>
+            <p>Bắt đầu xây dựng những dự án cá nhân, thử nghiệm giao diện và phát triển website.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3><i class="fa-solid fa-rocket"></i> &nbsp; Continuous Development</h3>
+            <p>Tiếp tục học hỏi, cải thiện kiến thức, khám phá công nghệ mới và phát triển những ý tưởng của riêng mình.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 06. PERSONAL QUALITIES -->
+
+<section id="qualities">
+
+    <div class="section-heading reveal">
+        <p class="section-label">05 / ABOUT MYSELF</p>
+        <h2 class="section-title">PERSONAL <span>QUALITIES</span></h2>
+        <p class="section-description">
+            Những đặc điểm và thái độ mà tôi hướng đến
+            trong quá trình học tập và phát triển.
+        </p>
+    </div>
+
+    <div class="qualities-grid">
+
+        <div class="quality-card reveal">
+            <h3><i class="fa-solid fa-check-circle"></i> &nbsp; MY STRENGTHS</h3>
+            <p>Có tinh thần tìm hiểu, yêu thích công nghệ, sẵn sàng khám phá những điều mới và có hứng thú với việc sáng tạo các sản phẩm cá nhân.</p>
+        </div>
+
+        <div class="quality-card reveal">
+            <h3><i class="fa-solid fa-chart-line"></i> &nbsp; AREAS TO IMPROVE</h3>
+            <p>Tôi vẫn cần trau dồi thêm kiến thức chuyên môn, kinh nghiệm thực hành, tư duy lập trình và khả năng giải quyết vấn đề.</p>
+        </div>
+
+        <div class="quality-card reveal">
+            <h3><i class="fa-solid fa-brain"></i> &nbsp; MY MINDSET</h3>
+            <p>Luôn cởi mở với kiến thức mới, xem thử thách là cơ hội để học hỏi và hoàn thiện bản thân.</p>
+        </div>
+
+        <div class="quality-card reveal">
+            <h3><i class="fa-solid fa-compass"></i> &nbsp; MY APPROACH</h3>
+            <p>Ưu tiên trải nghiệm thực tế, học hỏi từ những sai sót và cải thiện từng bước qua mỗi dự án.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 07. MY GOALS -->
+
+<section id="goals">
+
+    <div class="section-heading reveal">
+        <p class="section-label">06 / FUTURE DIRECTION</p>
+        <h2 class="section-title">MY <span>GOALS</span></h2>
+        <p class="section-description">
+            Những mục tiêu mà tôi muốn hướng đến trong hành trình phía trước.
+        </p>
+    </div>
+
+    <div class="goals-list">
+
+        <div class="goal-item reveal">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+                <h3>Expand My Knowledge</h3>
+                <p>Không ngừng học hỏi và củng cố kiến thức về công nghệ thông tin.</p>
+            </div>
+        </div>
+
+        <div class="goal-item reveal">
+            <i class="fa-solid fa-laptop-code"></i>
+            <div>
+                <h3>Improve Programming Skills</h3>
+                <p>Nâng cao khả năng lập trình và phát triển website thông qua các dự án thực tế.</p>
+            </div>
+        </div>
+
+        <div class="goal-item reveal">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <div>
+                <h3>Build Creative Projects</h3>
+                <p>Tạo ra những sản phẩm kỹ thuật số mang dấu ấn và ý tưởng cá nhân.</p>
+            </div>
+        </div>
+
+        <div class="goal-item reveal">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <div>
+                <h3>Personal Development</h3>
+                <p>Hoàn thiện tư duy, kỹ năng và khả năng thích nghi với sự phát triển của công nghệ.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 08. BANKING -->
+
+<section id="banking">
+
+    <div class="section-heading reveal">
+        <p class="section-label">07 / BANKING DETAILS</p>
+        <h2 class="section-title">BANKING <span>INFORMATION</span></h2>
+        <p class="section-description">Thông tin tài khoản ngân hàng.</p>
+    </div>
+
+    <div class="banking-card reveal">
+
+        <div class="banking-header">
+
+            <div class="banking-logo-wrap">
+                <img
+                    class="banking-logo"
+                    src="https://cdn.upanhlaylink.com/i/yNq6Hm79.jpeg"
+                    alt="Vietcombank logo"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="banking-brand">
+                <h3>VIETCOMBANK</h3>
+                <p>PERSONAL BANKING</p>
+            </div>
+
+        </div>
+
+        <div class="banking-divider"></div>
+
+        <div class="banking-detail">
+            <span class="banking-label">SỐ TÀI KHOẢN (STK)</span>
+            <p class="banking-value" id="bankingAccountNumber">YOUR_ACCOUNT_NUMBER</p>
+        </div>
+
+        <div class="banking-detail">
+            <span class="banking-label">CHỦ TÀI KHOẢN (CTK)</span>
+            <p class="banking-value" id="bankingAccountHolder">YOUR_ACCOUNT_HOLDER</p>
+        </div>
+
+        <button
+            type="button"
+            class="banking-copy-btn"
+            id="copyBankingBtn"
+            aria-label="Sao chép toàn bộ thông tin ngân hàng"
+        >
+            <i class="fa-regular fa-copy"></i>
+            <span>SAO CHÉP</span>
+        </button>
+
+        <p
+            class="banking-copy-status"
+            id="bankingCopyStatus"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </div>
+
+</section>
+
+<!-- 09. MY HOMETOWN -->
+
+<section id="hue">
+
+    <div class="section-heading reveal">
+        <p class="section-label">08 / MY HOMETOWN</p>
+        <h2 class="section-title">MY <span>HOMETOWN</span></h2>
+        <p class="section-description">Một góc nhỏ về nơi tôi đang sinh sống.</p>
+    </div>
+
+    <div class="hue-box reveal">
+
+        <h3>
+            <i class="fa-solid fa-location-dot"></i>
+            HUẾ – VIỆT NAM
+        </h3>
+
+        <p>
+            Huế là vùng đất giàu giá trị lịch sử và văn hóa,
+            nổi tiếng với vẻ đẹp cổ kính, dòng sông Hương
+            thơ mộng, những công trình kiến trúc đặc sắc
+            và nhịp sống bình dị.
+        </p>
+
+        <p style="margin-top:15px">
+            Đây không chỉ là nơi tôi đang sinh sống,
+            mà còn là một phần trong những dấu ấn
+            và câu chuyện cá nhân của mình.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 10. THANK YOU -->
+
+<section class="thank-you reveal" id="thankyou">
+
+    <div class="thank-icon">
+        <i class="fa-solid fa-heart"></i>
+    </div>
+
+    <p class="section-label">THE END OF MY STORY</p>
+
+    <h2>
+        THANK YOU FOR<br>
+        <span>VISITING.</span>
+    </h2>
+
+    <p>
+        Cảm ơn bạn đã dành thời gian tìm hiểu
+        về tôi và ghé thăm không gian cá nhân này.
+        Hy vọng bạn đã có thêm một góc nhìn
+        về con người và những điều tôi yêu thích.
+    </p>
+
+    <a href="#about" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i>
+        BACK TO HOMEPAGE
+    </a>
+
+    <br><br>
+
+    <small>NGUYEN LE THANH LOC · PERSONAL WEBSITE</small>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    Designed with <span>♥</span> by
+    <span>Nguyen Le Thanh Loc</span>
+    <br>
+    © 2026 All Rights Reserved.
+</footer>
+
+</main>
+
+<!-- ABOUT PAGE BACKGROUND MUSIC -->
+
+<audio
+    id="backgroundMusic"
+    loop
+    preload="auto"
+    playsinline
+>
+    <source
+        src="https://files.catbox.moe/vo1f8y.mp3"
+        type="audio/mpeg"
+    >
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+</audio>
+
+<!-- MUSIC QUESTION MODAL -->
+
+<div
+    class="music-modal"
+    id="musicModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="musicModalTitle"
+    aria-describedby="musicModalDescription"
+    aria-hidden="true"
+>
+    <div class="music-modal-box">
+
+        <div class="music-modal-icon">
+            <i class="fa-solid fa-music"></i>
+        </div>
+
+        <p class="music-modal-label">WELCOME TO MY WEBSITE</p>
+
+        <h2 id="musicModalTitle">
+            BẠN CÓ MUỐN<br>
+            <span>BẬT NHẠC NỀN?</span>
+        </h2>
+
+        <p class="music-modal-description" id="musicModalDescription">
+            Bạn có muốn bật nhạc nền khi truy cập website không?
+            Hãy chọn một tùy chọn bên dưới để tiếp tục khám phá.
+        </p>
+
+        <div class="music-modal-actions">
+
+            <button
+                type="button"
+                class="music-choice music-choice-yes"
+                id="musicYesBtn"
+            >
+                <i class="fa-solid fa-volume-high"></i>
+                CÓ
+            </button>
+
+            <button
+                type="button"
+                class="music-choice music-choice-no"
+                id="musicNoBtn"
+            >
+                <i class="fa-solid fa-volume-xmark"></i>
+                KHÔNG
+            </button>
+
+        </div>
+
+        <p class="music-modal-note">
+            THANK YOU FOR VISITING
+        </p>
+
+    </div>
+</div>
+
+<script>
+
+/* 01. SIDEBAR TOGGLE */
+
+const sidebar = document.getElementById("sidebar");
+const menuToggle = document.getElementById("menuToggle");
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = sidebar.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a, .home-link").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+
+/* 02. SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+
+/* 03. ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+
+const activeObserver = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === "#" + entry.target.id
+                    );
+                });
+            }
+        });
+    },
+    { rootMargin: "-25% 0px -60% 0px" }
+);
+
+sections.forEach(section => activeObserver.observe(section));
+
+/* 04. BANKING COPY */
+
+const copyBankingBtn = document.getElementById("copyBankingBtn");
+const bankingCopyStatus = document.getElementById("bankingCopyStatus");
+
+const bankingAccountNumber =
+    document.getElementById("bankingAccountNumber").textContent.trim();
+
+const bankingAccountHolder =
+    document.getElementById("bankingAccountHolder").textContent.trim();
+
+const bankingText =
+    "STK: " + bankingAccountNumber + "\n" +
+    "CTK: " + bankingAccountHolder;
+
+async function copyBankingInformation() {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(bankingText);
+        } else {
+            const temporaryInput = document.createElement("textarea");
+
+            temporaryInput.value = bankingText;
+            temporaryInput.setAttribute("readonly", "");
+            temporaryInput.style.position = "fixed";
+            temporaryInput.style.opacity = "0";
+            temporaryInput.style.pointerEvents = "none";
+
+            document.body.appendChild(temporaryInput);
+            temporaryInput.select();
+            temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+
+            const copied = document.execCommand("copy");
+            temporaryInput.remove();
+
+            if (!copied) {
+                throw new Error("Clipboard copy failed");
+            }
+        }
+
+        copyBankingBtn.classList.add("copied");
+
+        copyBankingBtn.innerHTML =
+            '<i class="fa-solid fa-check"></i><span>ĐÃ SAO CHÉP</span>';
+
+        bankingCopyStatus.textContent =
+            "Đã sao chép STK và tên chủ tài khoản.";
+
+    } catch (error) {
+        copyBankingBtn.classList.remove("copied");
+
+        copyBankingBtn.innerHTML =
+            '<i class="fa-regular fa-copy"></i><span>SAO CHÉP</span>';
+
+        bankingCopyStatus.textContent =
+            "Không thể tự động sao chép. Vui lòng thử lại trên trình duyệt.";
+    }
+}
+
+copyBankingBtn.addEventListener("click", copyBankingInformation);
+
+/* 05. INTERACTIVE PROFILE IMAGES */
+
+const heroImageGallery = document.getElementById("heroImageGallery");
+const heroImageToggle = document.getElementById("heroImageToggle");
+const heroImageSecondary = document.getElementById("heroImageSecondary");
+
+heroImageToggle.addEventListener("click", () => {
+    const expanded = heroImageGallery.classList.toggle("expanded");
+
+    heroImageToggle.setAttribute("aria-expanded", String(expanded));
+
+    heroImageToggle.setAttribute(
+        "aria-label",
+        expanded ? "Thu gọn ảnh" : "Mở ảnh thứ hai"
+    );
+
+    heroImageSecondary.setAttribute("aria-hidden", String(!expanded));
+});
+
+/* 06. DISCOVER MORE */
+
+const discoverMoreBtn = document.getElementById("discoverMoreBtn");
+
+discoverMoreBtn.addEventListener("click", () => {
+    document.getElementById("information").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+/* 07. ABOUT PAGE MUSIC SYSTEM */
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+const musicModal = document.getElementById("musicModal");
+const musicYesBtn = document.getElementById("musicYesBtn");
+const musicNoBtn = document.getElementById("musicNoBtn");
+
+backgroundMusic.volume = 0.7;
+backgroundMusic.loop = true;
+
+let musicChoiceMade = false;
+let musicStarted = false;
+
+/* OPEN MUSIC MODAL */
+
+function openMusicModal() {
+    musicModal.classList.add("show");
+    musicModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    setTimeout(() => {
+        musicYesBtn.focus();
+    }, 100);
+}
+
+/* CLOSE MUSIC MODAL */
+
+function closeMusicModal() {
+    musicModal.classList.remove("show");
+    musicModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+/* PLAY ABOUT MUSIC */
+
+async function playAboutMusic() {
+    try {
+        backgroundMusic.volume = 0.7;
+        await backgroundMusic.play();
+
+        musicStarted = true;
+        return true;
+
+    } catch (error) {
+        musicStarted = false;
+        console.warn("Không thể phát nhạc:", error);
+        return false;
+    }
+}
+
+/* USER CHOOSES YES */
+
+musicYesBtn.addEventListener("click", async () => {
+    if (musicChoiceMade) return;
+
+    musicYesBtn.disabled = true;
+    musicNoBtn.disabled = true;
+
+    const played = await playAboutMusic();
+
+    musicChoiceMade = true;
+    closeMusicModal();
+
+    musicYesBtn.disabled = false;
+    musicNoBtn.disabled = false;
+
+    if (!played) {
+        console.info("Trình duyệt không cho phép phát nhạc.");
+    }
+});
+
+/* USER CHOOSES NO */
+
+musicNoBtn.addEventListener("click", () => {
+    if (musicChoiceMade) return;
+
+    musicChoiceMade = true;
+
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicStarted = false;
+
+    closeMusicModal();
+});
+
+/* SHOW MUSIC QUESTION WHEN ABOUT PAGE OPENS */
+
+window.addEventListener("DOMContentLoaded", () => {
+    openMusicModal();
+});
+
+/* STOP MUSIC WHEN LEAVING ABOUT PAGE */
+
+window.addEventListener("pagehide", () => {
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicStarted = false;
+});
+
+/* PREVENT BACKGROUND MUSIC FROM CONTINUING IF PAGE IS HIDDEN */
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !musicChoiceMade) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
+        musicStarted = false;
+    }
+});
+
+</script>
+
+</body>
+</html>
