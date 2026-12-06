@@ -266,67 +266,8 @@ section {
     font-size: 14px;
     color: var(--muted);
     max-width: 530px;
-    margin-bottom: 30px;
+    margin-bottom: 0;
 }
-
-.btn {
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .3s;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: var(--blue);
-    color: white;
-    box-shadow: 0 5px 25px rgba(8, 125, 187, .2);
-    border: 1px solid transparent;
-}
-
-.btn-outline {
-    border: 1px solid var(--border);
-    color: var(--cyan);
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 170, 255, .2);
-}
-
-/* DISCOVER MORE BUTTON */
-
-.discover-btn {
-    min-height: 46px;
-    padding: 13px 22px;
-    border: 1px solid rgba(113, 213, 255, .5);
-    border-radius: 9px;
-    background: linear-gradient(135deg, #087dbb, #07558a);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    box-shadow: 0 8px 25px rgba(0, 125, 187, .18);
-    transition: .3s ease;
-}
-
-.discover-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 170, 255, .25);
-    background: linear-gradient(135deg, #0b91d5, #0870aa);
-}
-
-.discover-btn i { transition: transform .3s ease; }
-
-.discover-btn:hover i { transform: translateX(5px); }
 
 /* PROFILE IMAGE GALLERY */
 
@@ -792,6 +733,7 @@ section {
     text-align: center;
     padding: 100px 20px;
     border: none;
+    scroll-margin-top: 25px;
 }
 
 .thank-you .thank-icon {
@@ -819,6 +761,76 @@ section {
     color: #54728d;
     font-size: 10px;
     letter-spacing: 3px;
+}
+
+/* BACK TO HOMEPAGE FRAME */
+
+.back-home-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto 35px;
+}
+
+.back-home-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-width: 250px;
+    padding: 16px 30px;
+
+    color: var(--cyan);
+    background: linear-gradient(
+        135deg,
+        rgba(8, 125, 187, .15),
+        rgba(4, 19, 38, .96)
+    );
+
+    border: 1px solid rgba(113, 213, 255, .55);
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 0 15px rgba(113, 213, 255, .08),
+        inset 0 0 15px rgba(113, 213, 255, .04);
+
+    transition:
+        color .35s ease,
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    background: rgba(8, 125, 187, .25);
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 12px rgba(113, 213, 255, .35),
+        0 0 30px rgba(113, 213, 255, .15);
+
+    transform: translateY(-4px);
+}
+
+.back-home-btn i {
+    font-size: 14px;
+    transition: transform .3s ease;
+}
+
+.back-home-btn:hover i {
+    transform: translateX(-5px);
+}
+
+.back-home-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 5px;
 }
 
 /* FOOTER */
@@ -952,12 +964,6 @@ footer span { color: var(--cyan); }
 }
 
 .music-choice:hover { transform: translateY(-3px); }
-
-.music-choice:disabled {
-    opacity: .6;
-    cursor: wait;
-    transform: none;
-}
 
 .music-choice-yes {
     border: 1px solid #1596cb;
@@ -1097,6 +1103,14 @@ footer span { color: var(--cyan); }
 
     .music-modal-actions { gap: 9px; }
     .music-choice { font-size: 11px; }
+
+    .back-home-btn {
+        width: 100%;
+        max-width: 280px;
+        min-width: unset;
+        padding: 15px 20px;
+        font-size: 11px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1234,15 +1248,6 @@ footer span { color: var(--cyan); }
             những điều tôi quan tâm và hành trình phát triển
             của mình.
         </p>
-
-        <button
-            type="button"
-            class="discover-btn"
-            id="discoverMoreBtn"
-        >
-            DISCOVER MORE
-            <i class="fa-solid fa-arrow-right"></i>
-        </button>
 
     </div>
 
@@ -1684,12 +1689,14 @@ footer span { color: var(--cyan); }
         về con người và những điều tôi yêu thích.
     </p>
 
-    <a href="#about" class="btn btn-primary">
-        <i class="fa-solid fa-house"></i>
-        BACK TO HOMEPAGE
-    </a>
+    <!-- BACK TO HOMEPAGE FRAME -->
 
-    <br><br>
+    <div class="back-home-wrapper">
+        <a href="#about" class="back-home-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            BACK TO HOMEPAGE
+        </a>
+    </div>
 
     <small>NGUYEN LE THANH LOC · PERSONAL WEBSITE</small>
 
@@ -1711,7 +1718,7 @@ footer span { color: var(--cyan); }
 <audio
     id="backgroundMusic"
     loop
-    preload="auto"
+    preload="none"
     playsinline
 >
     <source
@@ -1927,21 +1934,9 @@ heroImageToggle.addEventListener("click", () => {
     heroImageSecondary.setAttribute("aria-hidden", String(!expanded));
 });
 
-/* 06. DISCOVER MORE */
-
-const discoverMoreBtn = document.getElementById("discoverMoreBtn");
-
-discoverMoreBtn.addEventListener("click", () => {
-    document.getElementById("information").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-});
-
-/* 07. ABOUT PAGE MUSIC SYSTEM */
+/* 06. ABOUT PAGE MUSIC SYSTEM */
 
 const backgroundMusic = document.getElementById("backgroundMusic");
-
 const musicModal = document.getElementById("musicModal");
 const musicYesBtn = document.getElementById("musicYesBtn");
 const musicNoBtn = document.getElementById("musicNoBtn");
@@ -1950,7 +1945,6 @@ backgroundMusic.volume = 0.7;
 backgroundMusic.loop = true;
 
 let musicChoiceMade = false;
-let musicStarted = false;
 
 /* OPEN MUSIC MODAL */
 
@@ -1958,10 +1952,6 @@ function openMusicModal() {
     musicModal.classList.add("show");
     musicModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
-
-    setTimeout(() => {
-        musicYesBtn.focus();
-    }, 100);
 }
 
 /* CLOSE MUSIC MODAL */
@@ -1972,41 +1962,26 @@ function closeMusicModal() {
     document.body.classList.remove("modal-open");
 }
 
-/* PLAY ABOUT MUSIC */
-
-async function playAboutMusic() {
-    try {
-        backgroundMusic.volume = 0.7;
-        await backgroundMusic.play();
-
-        musicStarted = true;
-        return true;
-
-    } catch (error) {
-        musicStarted = false;
-        console.warn("Không thể phát nhạc:", error);
-        return false;
-    }
-}
-
 /* USER CHOOSES YES */
 
-musicYesBtn.addEventListener("click", async () => {
+musicYesBtn.addEventListener("click", () => {
     if (musicChoiceMade) return;
 
-    musicYesBtn.disabled = true;
-    musicNoBtn.disabled = true;
-
-    const played = await playAboutMusic();
-
     musicChoiceMade = true;
+
+    backgroundMusic.volume = 0.7;
+    backgroundMusic.loop = true;
+
+    // Gọi play ngay trong thao tác nhấn của người dùng.
+    // Không chờ tải xong mới đóng hộp thoại.
+    const playRequest = backgroundMusic.play();
+
     closeMusicModal();
 
-    musicYesBtn.disabled = false;
-    musicNoBtn.disabled = false;
-
-    if (!played) {
-        console.info("Trình duyệt không cho phép phát nhạc.");
+    if (playRequest && typeof playRequest.catch === "function") {
+        playRequest.catch(error => {
+            console.warn("Không thể phát nhạc:", error);
+        });
     }
 });
 
@@ -2019,32 +1994,31 @@ musicNoBtn.addEventListener("click", () => {
 
     backgroundMusic.pause();
     backgroundMusic.currentTime = 0;
-    musicStarted = false;
 
     closeMusicModal();
 });
 
 /* SHOW MUSIC QUESTION WHEN ABOUT PAGE OPENS */
 
-window.addEventListener("DOMContentLoaded", () => {
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openMusicModal, { once: true });
+} else {
     openMusicModal();
-});
+}
 
 /* STOP MUSIC WHEN LEAVING ABOUT PAGE */
 
 window.addEventListener("pagehide", () => {
     backgroundMusic.pause();
     backgroundMusic.currentTime = 0;
-    musicStarted = false;
 });
 
-/* PREVENT BACKGROUND MUSIC FROM CONTINUING IF PAGE IS HIDDEN */
+/* STOP MUSIC WHEN PAGE IS HIDDEN BEFORE CHOOSING */
 
 document.addEventListener("visibilitychange", () => {
     if (document.hidden && !musicChoiceMade) {
         backgroundMusic.pause();
         backgroundMusic.currentTime = 0;
-        musicStarted = false;
     }
 });
 
