@@ -562,22 +562,22 @@ section {
 
 .timeline {
     position: relative;
-    padding-left: 24px;
+    padding-left: 20px;
 }
 
 .timeline::before {
     content: "";
     position: absolute;
-    left: 5px;
-    top: 4px;
-    bottom: 4px;
+    left: 4px;
+    top: 3px;
+    bottom: 3px;
     width: 1px;
     background: rgba(113, 213, 255, .3);
 }
 
 .timeline-item {
     position: relative;
-    padding: 0 0 22px 16px;
+    padding: 0 0 16px 13px;
 }
 
 .timeline-item:last-child {
@@ -587,23 +587,23 @@ section {
 .timeline-item::before {
     content: "";
     position: absolute;
-    left: -24px;
-    top: 6px;
-    width: 8px;
-    height: 8px;
+    left: -20px;
+    top: 5px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan);
+    box-shadow: 0 0 9px var(--cyan);
 }
 
 .timeline-item h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
+    font-size: 13px;
+    margin-bottom: 4px;
 }
 
 .timeline-item p {
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 11px;
+    line-height: 1.5;
     color: var(--muted);
 }
 
