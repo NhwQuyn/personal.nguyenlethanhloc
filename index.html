@@ -1,1 +1,1444 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041326">
+<title>Nguyen Le Thanh Loc | Personal Profile</title>
+
+<style>
+:root {
+    --bg: #041326;
+    --cyan: #71D5FF;
+    --blue: #087DBB;
+    --white: #FFFFFF;
+    --muted: #A8BDCE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(2,13,29,.82),
+        rgba(3,24,47,.68)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .25;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #087DBB;
+    top: -130px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #00A6D6;
+    bottom: -150px;
+    right: -100px;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 20;
+    animation: fadeDown 1s ease both;
+}
+
+.menu-toggle {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(113,213,255,.4);
+    border-radius: 10px;
+    background: rgba(4,19,38,.65);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.menu-toggle span {
+    width: 21px;
+    height: 2px;
+    display: block;
+    border-radius: 5px;
+    background: var(--cyan);
+    transition: .3s ease;
+}
+
+.menu-toggle:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(113,213,255,.35);
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* MENU */
+
+.info-menu {
+    position: absolute;
+    top: 82px;
+    left: 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 12px;
+    background: rgba(4,19,38,.96);
+    border: 1px solid rgba(113,213,255,.4);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 0 20px rgba(0,153,255,.15);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: .3s ease;
+    z-index: 30;
+}
+
+.info-menu.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    background: rgba(10,39,66,.9);
+    border: 1px solid rgba(113,213,255,.3);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.info-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.info-icon:hover,
+.info-icon:focus-visible,
+.info-icon:active {
+    color: #fff;
+    background: rgba(15,103,155,.5);
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(113,213,255,.5);
+    transform: translateY(-3px);
+    outline: none;
+}
+
+/* POPUP */
+
+.info-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,7,18,.75);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s ease;
+    z-index: 100;
+}
+
+.info-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.info-panel {
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(4,19,38,.97);
+    border: 1px solid rgba(113,213,255,.55);
+    border-radius: 16px;
+    box-shadow:
+        0 0 25px rgba(113,213,255,.18),
+        inset 0 0 20px rgba(113,213,255,.04);
+    transform: translateY(15px) scale(.97);
+    transition: .3s ease;
+}
+
+.info-overlay.show .info-panel {
+    transform: translateY(0) scale(1);
+}
+
+.info-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--cyan);
+    font-size: 27px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.info-close:hover {
+    color: white;
+    transform: rotate(90deg);
+}
+
+.info-title {
+    color: var(--cyan);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.info-content {
+    color: var(--white);
+    line-height: 1.8;
+}
+
+.info-main-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    color: var(--cyan);
+}
+
+.info-main-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.info-value {
+    color: var(--cyan);
+    font-size: 25px;
+    font-weight: bold;
+    margin: 8px 0;
+    text-shadow: 0 0 15px rgba(113,213,255,.3);
+}
+
+.info-description {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .5px;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+/* BIRTHDAY */
+
+.birthday-countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 7px;
+    margin: 22px 0;
+}
+
+.countdown-item {
+    padding: 12px 4px;
+    background: rgba(10,39,66,.9);
+    border: 1px solid rgba(113,213,255,.3);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    transition: .3s ease;
+}
+
+.countdown-item:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(113,213,255,.2);
+    transform: translateY(-3px);
+}
+
+.countdown-item strong {
+    color: var(--cyan);
+    font-size: clamp(19px,5vw,27px);
+    text-shadow: 0 0 12px rgba(113,213,255,.4);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+}
+
+.countdown-item span {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: .5px;
+}
+
+.birthday-date {
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 18px;
+}
+
+.birthday-status {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+/* CONTACT FORM */
+
+.contact-intro {
+    margin: -5px 0 22px;
+}
+
+.contact-intro p {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.contact-intro span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    text-align: left;
+}
+
+.contact-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.contact-field input,
+.contact-field textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--white);
+    background: rgba(10,39,66,.8);
+    border: 1px solid rgba(113,213,255,.28);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+.contact-field input {
+    height: 46px;
+}
+
+.contact-field textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: rgba(168,189,206,.55);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(113,213,255,.15);
+}
+
+.contact-submit {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--white);
+    background: rgba(8,125,187,.2);
+    border: 1px solid var(--cyan);
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.contact-submit:hover:not(:disabled) {
+    color: var(--bg);
+    background: var(--cyan);
+    box-shadow: 0 0 20px rgba(113,213,255,.3);
+}
+
+.contact-submit:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.contact-status {
+    min-height: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.contact-status.success { color: #76E6B0; }
+.contact-status.error { color: #FF9292; }
+
+.contact-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(113,213,255,.12);
+    color: rgba(168,189,206,.65);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.contact-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+/* WELCOME */
+
+.welcome {
+    min-height: calc(100vh - 115px);
+    padding: 45px 20px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    padding: 4px;
+    border: 2px solid var(--cyan);
+    box-shadow:
+        0 0 20px rgba(113,213,255,.35),
+        0 0 50px rgba(8,125,187,.25);
+    margin-bottom: 30px;
+    overflow: hidden;
+    animation: avatarAppear 1.2s ease both;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.intro-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 25px 30px;
+    border: 1px solid rgba(113,213,255,.5);
+    border-radius: 10px;
+    background: rgba(4,19,38,.55);
+    box-shadow:
+        0 0 18px rgba(113,213,255,.12),
+        inset 0 0 18px rgba(113,213,255,.04);
+    transition: .35s ease;
+}
+
+.intro-frame:hover {
+    border-color: var(--cyan);
+    box-shadow:
+        0 0 22px rgba(113,213,255,.25),
+        inset 0 0 18px rgba(113,213,255,.07);
+}
+
+.welcome-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    animation: fadeUp 1s ease .2s both;
+}
+
+h1 {
+    width: 100%;
+    font-size: clamp(20px,5vw,42px);
+    font-weight: 800;
+    letter-spacing: .3px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    white-space: nowrap;
+    animation: fadeUp 1s ease .35s both;
+}
+
+h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 20px rgba(113,213,255,.3);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+    animation: fadeUp 1s ease .5s both;
+}
+
+.intro-description {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: .5px;
+    line-height: 1.6;
+    opacity: .95;
+}
+
+.enter-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 32px;
+    border: 1px solid var(--cyan);
+    border-radius: 5px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: rgba(8,125,187,.15);
+    box-shadow: 0 0 18px rgba(113,213,255,.12);
+    transition: .35s ease;
+    animation: fadeUp 1s ease .65s both;
+}
+
+.enter-button:hover {
+    color: var(--bg);
+    background: var(--cyan);
+    box-shadow: 0 0 20px rgba(113,213,255,.5);
+    transform: translateY(-4px);
+}
+
+.bottom-text {
+    margin-top: 55px;
+    color: rgba(255,255,255,.55);
+    font-size: 10px;
+    letter-spacing: 4px;
+    animation: fadeUp 1s ease .8s both;
+}
+
+footer {
+    width: 100%;
+    padding: 20px 15px 25px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(113,213,255,.12);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes avatarAppear {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width:600px) {
+    header { padding: 22px 6%; }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .welcome {
+        min-height: calc(100vh - 110px);
+        padding: 35px 18px;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 25px;
+    }
+
+    .intro-frame {
+        width: 100%;
+        padding: 22px 15px;
+    }
+
+    .welcome-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    h1 { font-size: clamp(20px,6vw,30px); }
+
+    .description { font-size: 12px; }
+
+    .intro-description {
+        font-size: 11px;
+        letter-spacing: .5px;
+    }
+
+    .enter-button {
+        padding: 14px 25px;
+        font-size: 11px;
+    }
+
+    .bottom-text {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    footer p { font-size: 9px; }
+
+    .info-menu {
+        left: 6%;
+        gap: 8px;
+        padding: 9px;
+    }
+
+    .info-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .info-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .info-panel { padding: 35px 20px; }
+}
+
+@media (max-width:380px) {
+    .info-menu { gap: 6px; padding: 8px; }
+    .info-icon { width: 39px; height: 39px; }
+
+    .birthday-countdown { gap: 5px; }
+    .countdown-item { padding: 10px 2px; }
+    .countdown-item span { font-size: 7px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<video class="background-video" autoplay muted loop playsinline>
+    <source src="https://www.image2url.com/r2/default/videos/1796532759266-c19273e4-d9ef-4410-8094-7fa261a3f873.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<header>
+    <button class="menu-toggle" id="menuToggle"
+        type="button" aria-label="Mở menu"
+        aria-expanded="false" aria-controls="infoMenu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="header-label">PERSONAL PROFILE</div>
+</header>
+
+<!-- INFORMATION MENU -->
+
+<div class="info-menu" id="infoMenu">
+
+    <button class="info-icon" type="button"
+        data-info="datetime" aria-label="Ngày và giờ hiện tại"
+        title="Ngày và giờ">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+        </svg>
+    </button>
+
+    <button class="info-icon" type="button"
+        data-info="birthday" aria-label="Sinh nhật chủ website"
+        title="Sinh nhật">
+        <svg viewBox="0 0 24 24">
+            <path d="M5 12h14v8H5z"></path>
+            <path d="M3 20h18"></path>
+            <path d="M7 12V9h10v3"></path>
+            <path d="M12 9V5"></path>
+            <path d="M10 5c0-1 2-1 2-3 2 2 2 3 0 3"></path>
+        </svg>
+    </button>
+
+    <button class="info-icon" type="button"
+        data-info="views" aria-label="Bộ đếm lượt xem trang"
+        title="Lượt xem">
+        <svg viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+    </button>
+
+    <!-- CONTACT ICON -->
+
+    <button class="info-icon" type="button"
+        data-info="contact" aria-label="Contact"
+        title="Contact">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 7 9-7"></path>
+        </svg>
+    </button>
+
+</div>
+
+<!-- INFORMATION POPUP -->
+
+<div class="info-overlay" id="infoOverlay">
+    <div class="info-panel" role="dialog"
+        aria-modal="true" aria-labelledby="infoTitle">
+
+        <button class="info-close" id="infoClose"
+            type="button" aria-label="Đóng cửa sổ">&times;</button>
+
+        <h2 class="info-title" id="infoTitle">INFORMATION</h2>
+
+        <div class="info-content" id="infoContent"></div>
+
+        <!-- CONTACT FORM -->
+
+        <div id="contactContent" style="display:none;">
+
+            <div class="contact-intro">
+                <p>Have something to say?</p>
+                <span>Feel free to leave me a message.</span>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+
+                <div class="contact-field">
+                    <label for="contactName">NAME</label>
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        placeholder="Enter your name..."
+                        maxlength="80"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactMessage">MESSAGE</label>
+                    <textarea
+                        id="contactMessage"
+                        name="message"
+                        placeholder="Write your message..."
+                        maxlength="2000"
+                        required></textarea>
+                </div>
+
+                <!-- Trường chống spam tự động -->
+                <div class="contact-honeypot" aria-hidden="true">
+                    <label for="contactWebsite">Website</label>
+                    <input
+                        type="text"
+                        id="contactWebsite"
+                        name="website"
+                        tabindex="-1"
+                        autocomplete="off">
+                </div>
+
+                <button type="submit"
+                    class="contact-submit"
+                    id="contactSubmit">
+                    <span>SEND MESSAGE</span>
+                    <span>→</span>
+                </button>
+
+                <p id="contactStatus"
+                    class="contact-status"
+                    role="status"
+                    aria-live="polite"></p>
+
+            </form>
+
+            <div class="contact-footer">
+                PERSONAL PROFILE • TP. HUẾ
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- WELCOME -->
+
+<main class="welcome">
+
+    <div class="avatar">
+        <img src="https://cdn.upanhlaylink.com/i/7KlbleXR.jpeg"
+            alt="Nguyen Le Thanh Loc">
+    </div>
+
+    <div class="intro-frame">
+        <p class="welcome-label">WELCOME TO MY WEBSITE</p>
+
+        <h1>Nguyen Le <span>Thanh Loc</span></h1>
+
+        <p class="description">Personal Website • TP. Huế</p>
+
+        <p class="description intro-description">
+            I know a little bit about information technology. 📌
+        </p>
+    </div>
+
+    <a href="about.html" class="enter-button">
+        DISCOVER MORE →
+    </a>
+
+    <p class="bottom-text">A NEW JOURNEY BEGINS HERE</p>
+
+</main>
+
+<footer>
+    <p>© 2026 NGUYEN LE THANH LOC</p>
+    <p>PERSONAL PROFILE</p>
+</footer>
+
+<audio id="background-music" loop preload="auto">
+    <source src="https://files.catbox.moe/3djkmc.mp3"
+        type="audio/mpeg">
+</audio>
+
+<script>
+
+/* =================================
+   01. BACKGROUND MUSIC
+================================= */
+
+const music = document.getElementById("background-music");
+music.volume = 0.7;
+
+async function startMusic() {
+    if (!music.paused) return;
+
+    try {
+        await music.play();
+
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+        document.removeEventListener("pointerdown", startMusic);
+    } catch (error) {
+        console.log("Trình duyệt yêu cầu thao tác để phát nhạc.");
+    }
+}
+
+startMusic();
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic, { passive: true });
+document.addEventListener("pointerdown", startMusic);
+
+
+/* =================================
+   02. ELEMENTS
+================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const infoMenu = document.getElementById("infoMenu");
+const infoOverlay = document.getElementById("infoOverlay");
+const infoClose = document.getElementById("infoClose");
+const infoTitle = document.getElementById("infoTitle");
+const infoContent = document.getElementById("infoContent");
+const contactContent = document.getElementById("contactContent");
+const infoButtons = document.querySelectorAll(".info-icon");
+
+
+/* =================================
+   03. MENU OPEN / CLOSE
+================================= */
+
+function closeMenu() {
+    infoMenu.classList.remove("show");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+}
+
+menuToggle.addEventListener("click", function(event) {
+    event.stopPropagation();
+
+    const isOpen = infoMenu.classList.toggle("show");
+
+    menuToggle.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", function(event) {
+    if (
+        !infoMenu.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        closeMenu();
+    }
+});
+
+
+/* =================================
+   04. CURRENT DATE AND TIME
+================================= */
+
+let clockInterval = null;
+
+function getClockHTML() {
+    return `
+        <div class="info-main-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+            </svg>
+        </div>
+
+        <div id="clockDate" class="info-value"></div>
+        <div id="clockTime" class="info-value"></div>
+
+        <p class="info-description">LOCAL DATE AND TIME</p>
+    `;
+}
+
+function updateClock() {
+    const dateElement = document.getElementById("clockDate");
+    const timeElement = document.getElementById("clockTime");
+
+    if (!dateElement || !timeElement) return;
+
+    const now = new Date();
+
+    dateElement.textContent = now.toLocaleDateString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    timeElement.textContent = now.toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+}
+
+function stopClock() {
+    if (clockInterval !== null) {
+        clearInterval(clockInterval);
+        clockInterval = null;
+    }
+}
+
+
+/* =================================
+   05. BIRTHDAY COUNTDOWN
+================================= */
+
+let birthdayInterval = null;
+
+function getNextBirthday() {
+    const now = new Date();
+    let year = now.getFullYear();
+
+    let birthday = new Date(year, 3, 26, 0, 0, 0);
+
+    if (now >= birthday) {
+        birthday = new Date(year + 1, 3, 26, 0, 0, 0);
+    }
+
+    return birthday;
+}
+
+function getBirthdayHTML() {
+    return `
+        <div class="info-main-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 12h14v8H5z"></path>
+                <path d="M3 20h18"></path>
+                <path d="M7 12V9h10v3"></path>
+                <path d="M12 9V5"></path>
+                <path d="M10 5c0-1 2-1 2-3 2 2 2 3 0 3"></path>
+            </svg>
+        </div>
+
+        <div class="birthday-countdown">
+            <div class="countdown-item">
+                <strong id="birthdayDays">00</strong>
+                <span>DAYS</span>
+            </div>
+
+            <div class="countdown-item">
+                <strong id="birthdayHours">00</strong>
+                <span>HOURS</span>
+            </div>
+
+            <div class="countdown-item">
+                <strong id="birthdayMinutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+
+            <div class="countdown-item">
+                <strong id="birthdaySeconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+        </div>
+
+        <div class="birthday-status" id="birthdayStatus">
+            COUNTING DOWN
+        </div>
+
+        <p class="birthday-date" id="birthdayDate">
+            26 • 04 • 2005
+        </p>
+
+        <p class="info-description">
+            TIME REMAINING UNTIL THE NEXT BIRTHDAY
+        </p>
+    `;
+}
+
+function updateBirthdayCountdown() {
+    const now = new Date();
+    const birthday = getNextBirthday();
+    const difference = Math.max(0, birthday - now);
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    const elements = {
+        days: document.getElementById("birthdayDays"),
+        hours: document.getElementById("birthdayHours"),
+        minutes: document.getElementById("birthdayMinutes"),
+        seconds: document.getElementById("birthdaySeconds"),
+        date: document.getElementById("birthdayDate"),
+        status: document.getElementById("birthdayStatus")
+    };
+
+    if (!elements.days) return;
+
+    elements.days.textContent = String(days).padStart(2, "0");
+    elements.hours.textContent = String(hours).padStart(2, "0");
+    elements.minutes.textContent = String(minutes).padStart(2, "0");
+    elements.seconds.textContent = String(seconds).padStart(2, "0");
+
+    elements.date.textContent =
+        "26 • 04 • " + birthday.getFullYear();
+
+    elements.status.textContent = "COUNTING DOWN TO BIRTHDAY";
+}
+
+function stopBirthdayCountdown() {
+    if (birthdayInterval !== null) {
+        clearInterval(birthdayInterval);
+        birthdayInterval = null;
+    }
+}
+
+
+/* =================================
+   06. PAGE VIEW COUNTER
+================================= */
+
+function getPageViews() {
+    const storageKey = "newProfilePageViews";
+
+    try {
+        let views = Number(localStorage.getItem(storageKey)) || 0;
+        views++;
+
+        localStorage.setItem(storageKey, String(views));
+
+        return views;
+    } catch (error) {
+        console.warn("Không thể truy cập bộ nhớ trình duyệt.");
+        return null;
+    }
+}
+
+const totalViews = getPageViews();
+
+function getViewsHTML() {
+    return `
+        <div class="info-main-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </div>
+
+        <div class="info-value">
+            ${
+                totalViews === null
+                ? "N/A"
+                : totalViews.toLocaleString("vi-VN")
+            }
+        </div>
+
+        <p class="info-description">
+            PAGE VIEWS
+            <br>
+            Lượt tải trang được ghi nhận trên trình duyệt này
+        </p>
+    `;
+}
+
+
+/* =================================
+   07. SHOW INFORMATION
+================================= */
+
+function showInfo(type) {
+    stopClock();
+    stopBirthdayCountdown();
+
+    infoContent.style.display = "block";
+    contactContent.style.display = "none";
+
+    if (type === "datetime") {
+        infoTitle.textContent = "DATE & TIME";
+        infoContent.innerHTML = getClockHTML();
+
+        updateClock();
+        clockInterval = setInterval(updateClock, 1000);
+    }
+
+    else if (type === "birthday") {
+        infoTitle.textContent = "BIRTHDAY COUNTDOWN";
+        infoContent.innerHTML = getBirthdayHTML();
+
+        updateBirthdayCountdown();
+        birthdayInterval = setInterval(
+            updateBirthdayCountdown,
+            1000
+        );
+    }
+
+    else if (type === "views") {
+        infoTitle.textContent = "PAGE VIEWS";
+        infoContent.innerHTML = getViewsHTML();
+    }
+
+    else if (type === "contact") {
+        infoTitle.textContent = "CONTACT ME";
+
+        infoContent.style.display = "none";
+        contactContent.style.display = "block";
+
+        const status = document.getElementById("contactStatus");
+        status.textContent = "";
+        status.className = "contact-status";
+    }
+
+    infoOverlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+    infoClose.focus();
+}
+
+
+/* =================================
+   08. CLOSE INFORMATION
+================================= */
+
+function closeInfo() {
+    infoOverlay.classList.remove("show");
+
+    stopClock();
+    stopBirthdayCountdown();
+
+    document.body.style.overflow = "";
+
+    infoContent.style.display = "block";
+    contactContent.style.display = "none";
+}
+
+
+/* ICON BUTTON EVENTS */
+
+infoButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const type = button.dataset.info;
+
+        closeMenu();
+        showInfo(type);
+    });
+});
+
+infoClose.addEventListener("click", closeInfo);
+
+infoOverlay.addEventListener("click", function(event) {
+    if (event.target === infoOverlay) {
+        closeInfo();
+    }
+});
+
+
+/* =================================
+   09. CONTACT MESSAGE SUBMISSION
+================================= */
+
+/*
+  Thay URL bên dưới bằng URL Cloudflare Worker
+  sau khi bạn triển khai máy chủ.
+*/
+
+const CONTACT_API =
+    "https://himawari.thanhteu005.workers.dev/api/contact";
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+    const website = document.getElementById("contactWebsite").value.trim();
+
+    const status = document.getElementById("contactStatus");
+    const button = document.getElementById("contactSubmit");
+    const buttonText = button.querySelector("span");
+
+    if (!name || !message) {
+        status.textContent = "Please enter your name and message.";
+        status.className = "contact-status error";
+        return;
+    }
+
+    if (name.length > 80 || message.length > 2000) {
+        status.textContent = "Your message is too long.";
+        status.className = "contact-status error";
+        return;
+    }
+
+    if (CONTACT_API.includes("YOUR-WORKER-NAME")) {
+        status.textContent =
+            "Contact is not configured yet. Please try again later.";
+        status.className = "contact-status error";
+        return;
+    }
+
+    button.disabled = true;
+    buttonText.textContent = "SENDING...";
+
+    status.textContent = "Sending your message...";
+    status.className = "contact-status";
+
+    try {
+        const response = await fetch(CONTACT_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                message: message,
+                website: website
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to send your message."
+            );
+        }
+
+        status.textContent =
+            "✓ Your message has been sent successfully!";
+
+        status.className = "contact-status success";
+
+        contactForm.reset();
+
+    } catch (error) {
+        console.error("Contact submission error:", error);
+
+        status.textContent =
+            "✕ " + (
+                error.message ||
+                "Sending failed. Please try again later."
+            );
+
+        status.className = "contact-status error";
+
+    } finally {
+        button.disabled = false;
+        buttonText.textContent = "SEND MESSAGE";
+    }
+});
+
+
+/* =================================
+   10. ESCAPE KEY
+================================= */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+        closeInfo();
+    }
+});
+
+
+/* =================================
+   11. CLEANUP
+================================= */
+
+window.addEventListener("pagehide", function() {
+    stopClock();
+    stopBirthdayCountdown();
+});
+
+</script>
+
+</body>
+</html>
