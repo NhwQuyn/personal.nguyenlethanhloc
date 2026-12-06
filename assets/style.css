@@ -585,38 +585,153 @@ section {
     color: var(--muted);
 }
 
-/* GOALS */
 
-.goals-list {
-    display: grid;
-    gap: 13px;
+/* MY GOALS */
+
+.vision-card {
+    position: relative;
+    width: 100%;
+    padding: 35px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(8, 35, 59, 0.95),
+        rgba(4, 19, 38, 0.98)
+    );
+
+    border: 1px solid rgba(113, 213, 255, 0.2);
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
 }
 
-.goal-item {
+.vision-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        transparent
+    );
+}
+
+/* CARD HEADER */
+
+.vision-card-header {
     display: flex;
-    gap: 17px;
-    align-items: flex-start;
-    padding: 20px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid rgba(113, 213, 255, 0.15);
 }
 
-.goal-item i {
+.vision-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
     color: var(--cyan);
-    font-size: 19px;
-    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-.goal-item h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
+.vision-icon {
+    color: var(--cyan);
+    font-size: 22px;
 }
 
-.goal-item p {
-    color: var(--muted);
-    font-size: 12px;
+/* CONTENT */
+
+.vision-content p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.95;
+    text-align: justify;
+
+    margin-bottom: 22px;
 }
+
+.vision-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* CLOSING QUOTE */
+
+.vision-quote {
+    margin-top: 32px;
+    padding: 25px 20px;
+
+    text-align: center;
+
+    background: rgba(113, 213, 255, 0.06);
+    border: 1px solid rgba(113, 213, 255, 0.18);
+    border-radius: 14px;
+}
+
+.vision-quote span {
+    display: block;
+
+    color: var(--cyan);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+.vision-quote p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .vision-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .vision-content p {
+        font-size: 14px;
+        line-height: 1.85;
+        text-align: left;
+    }
+
+    .vision-card-header {
+        margin-bottom: 20px;
+    }
+
+    .vision-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .vision-quote {
+        padding: 20px 14px;
+    }
+
+    .vision-quote span {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+}
+
 
 /* BANKING */
 
