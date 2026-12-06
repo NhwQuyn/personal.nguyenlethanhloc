@@ -505,42 +505,57 @@ section {
 .story-box p:last-child { margin-bottom: 0; }
 .story-box strong { color: var(--cyan); }
 
+
 /* INTERESTS */
 
 .interest-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 12px;
 }
 
 .interest-card {
-    padding: 25px 20px;
+    padding: 16px 15px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 12px;
     transition: .35s;
 }
 
 .interest-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-4px);
     border-color: var(--cyan);
     box-shadow: var(--glow);
 }
 
 .interest-card i {
-    font-size: 27px;
+    font-size: 22px;
     color: var(--cyan);
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .interest-card h3 {
-    font-size: 15px;
-    margin-bottom: 10px;
+    font-size: 13px;
+    margin-bottom: 7px;
 }
 
 .interest-card p {
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.5;
     color: var(--muted);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .interest-card {
+        padding: 13px 12px;
+    }
 }
 
 /* JOURNEY */
