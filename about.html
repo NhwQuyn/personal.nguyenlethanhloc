@@ -8,6 +8,21 @@
 <meta name="description" content="About Nguyen Le Thanh Loc - Personal Profile">
 <title>About Me | Nguyen Le Thanh Loc</title>
 
+<!-- REDIRECT TO INDEX WHEN ABOUT PAGE IS RELOADED -->
+<script>
+(function () {
+    try {
+        const navigation = performance.getEntriesByType("navigation")[0];
+
+        if (navigation && navigation.type === "reload") {
+            window.location.replace("index.html");
+        }
+    } catch (error) {
+        console.warn("Navigation detection unavailable:", error);
+    }
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -777,28 +792,22 @@ section {
     align-items: center;
     justify-content: center;
     gap: 12px;
-
     min-width: 250px;
     padding: 16px 30px;
-
     color: var(--cyan);
     background: linear-gradient(
         135deg,
         rgba(8, 125, 187, .15),
         rgba(4, 19, 38, .96)
     );
-
     border: 1px solid rgba(113, 213, 255, .55);
     border-radius: 12px;
-
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
-
     box-shadow:
         0 0 15px rgba(113, 213, 255, .08),
         inset 0 0 15px rgba(113, 213, 255, .04);
-
     transition:
         color .35s ease,
         background .35s ease,
@@ -811,11 +820,9 @@ section {
     color: #ffffff;
     background: rgba(8, 125, 187, .25);
     border-color: var(--cyan);
-
     box-shadow:
         0 0 12px rgba(113, 213, 255, .35),
         0 0 30px rgba(113, 213, 255, .15);
-
     transform: translateY(-4px);
 }
 
@@ -987,6 +994,51 @@ footer span { color: var(--cyan); }
     margin-top: 20px;
 }
 
+/* FLOATING MUSIC CONTROL */
+
+.music-control {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 135px;
+    padding: 13px 18px;
+    color: var(--cyan);
+    background: rgba(4, 19, 38, .94);
+    border: 1px solid rgba(113, 213, 255, .4);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .3);
+    transition: .3s ease;
+}
+
+.music-control:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 25px rgba(113, 213, 255, .2);
+}
+
+.music-control i { font-size: 14px; }
+
+.music-control.is-playing {
+    color: #ffffff;
+    background: rgba(0, 105, 155, .85);
+    border-color: var(--cyan);
+}
+
+.music-control:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1000px) {
@@ -1085,6 +1137,13 @@ footer span { color: var(--cyan); }
     .music-modal-box {
         max-width: 380px;
         padding: 32px 22px 25px;
+    }
+
+    .music-control {
+        right: 15px;
+        bottom: 18px;
+        min-width: 125px;
+        padding: 12px 15px;
     }
 }
 
@@ -1689,8 +1748,6 @@ footer span { color: var(--cyan); }
         về con người và những điều tôi yêu thích.
     </p>
 
-    <!-- BACK TO HOMEPAGE FRAME -->
-
     <div class="back-home-wrapper">
         <a href="#about" class="back-home-btn">
             <i class="fa-solid fa-arrow-left"></i>
@@ -1727,6 +1784,19 @@ footer span { color: var(--cyan); }
     >
     Trình duyệt của bạn không hỗ trợ phát âm thanh.
 </audio>
+
+<!-- FLOATING MUSIC BUTTON -->
+
+<button
+    type="button"
+    class="music-control"
+    id="musicControl"
+    aria-label="Bật nhạc nền"
+    aria-pressed="false"
+>
+    <i class="fa-solid fa-volume-xmark"></i>
+    <span>MUSIC OFF</span>
+</button>
 
 <!-- MUSIC QUESTION MODAL -->
 
@@ -1910,6 +1980,8 @@ async function copyBankingInformation() {
 
         bankingCopyStatus.textContent =
             "Không thể tự động sao chép. Vui lòng thử lại trên trình duyệt.";
+
+        console.error("Banking copy error:", error);
     }
 }
 
@@ -1940,97 +2012,191 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 const musicModal = document.getElementById("musicModal");
 const musicYesBtn = document.getElementById("musicYesBtn");
 const musicNoBtn = document.getElementById("musicNoBtn");
+const musicControl = document.getElementById("musicControl");
 
-backgroundMusic.volume = 0.7;
+backgroundMusic.volume = 0.8;
 backgroundMusic.loop = true;
 
 let musicChoiceMade = false;
 
+/* UPDATE MUSIC BUTTON */
+
+function updateMusicButton(isPlaying) {
+
+    musicControl.classList.toggle("is-playing", isPlaying);
+
+    musicControl.setAttribute(
+        "aria-pressed",
+        String(isPlaying)
+    );
+
+    musicControl.setAttribute(
+        "aria-label",
+        isPlaying ? "Tắt nhạc nền" : "Bật nhạc nền"
+    );
+
+    musicControl.innerHTML = isPlaying
+        ? '<i class="fa-solid fa-volume-high"></i><span>MUSIC ON</span>'
+        : '<i class="fa-solid fa-volume-xmark"></i><span>MUSIC OFF</span>';
+}
+
 /* OPEN MUSIC MODAL */
 
 function openMusicModal() {
+
     musicModal.classList.add("show");
+
     musicModal.setAttribute("aria-hidden", "false");
+
     document.body.classList.add("modal-open");
 }
 
 /* CLOSE MUSIC MODAL */
 
 function closeMusicModal() {
+
     musicModal.classList.remove("show");
+
     musicModal.setAttribute("aria-hidden", "true");
+
     document.body.classList.remove("modal-open");
 }
 
-/* USER CHOOSES YES */
+/* PLAY MUSIC */
 
-musicYesBtn.addEventListener("click", () => {
+async function playBackgroundMusic() {
+
+    backgroundMusic.volume = 0.8;
+    backgroundMusic.loop = true;
+
+    try {
+
+        await backgroundMusic.play();
+
+        updateMusicButton(true);
+
+        return true;
+
+    } catch (error) {
+
+        console.warn("Không thể phát nhạc:", error);
+
+        updateMusicButton(false);
+
+        return false;
+    }
+}
+
+/* STOP MUSIC */
+
+function stopBackgroundMusic() {
+
+    backgroundMusic.pause();
+
+    updateMusicButton(false);
+}
+
+/* YES - ENABLE MUSIC */
+
+musicYesBtn.addEventListener("click", async () => {
+
     if (musicChoiceMade) return;
 
     musicChoiceMade = true;
 
-    backgroundMusic.volume = 0.7;
-    backgroundMusic.loop = true;
-
-    // Gọi play ngay trong thao tác nhấn của người dùng.
-    // Không chờ tải xong mới đóng hộp thoại.
-    const playRequest = backgroundMusic.play();
-
     closeMusicModal();
 
-    if (playRequest && typeof playRequest.catch === "function") {
-        playRequest.catch(error => {
-            console.warn("Không thể phát nhạc:", error);
-        });
-    }
+    await playBackgroundMusic();
+
 });
 
-/* USER CHOOSES NO */
+/* NO - DISABLE MUSIC */
 
 musicNoBtn.addEventListener("click", () => {
+
     if (musicChoiceMade) return;
 
     musicChoiceMade = true;
 
     backgroundMusic.pause();
+
     backgroundMusic.currentTime = 0;
 
+    updateMusicButton(false);
+
     closeMusicModal();
+
 });
 
-/* SHOW MUSIC QUESTION WHEN ABOUT PAGE OPENS */
+/* MUSIC ON / OFF BUTTON */
+
+musicControl.addEventListener("click", async () => {
+
+    musicChoiceMade = true;
+
+    if (backgroundMusic.paused) {
+
+        await playBackgroundMusic();
+
+    } else {
+
+        stopBackgroundMusic();
+
+    }
+
+});
+
+/* SYNCHRONIZE AUDIO STATE */
+
+backgroundMusic.addEventListener("play", () => {
+    updateMusicButton(true);
+});
+
+backgroundMusic.addEventListener("pause", () => {
+    updateMusicButton(false);
+});
+
+/* INITIAL MUSIC STATE */
+
+updateMusicButton(false);
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", openMusicModal, { once: true });
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        openMusicModal,
+        { once: true }
+    );
+
 } else {
+
     openMusicModal();
+
 }
 
 /* STOP MUSIC WHEN LEAVING ABOUT PAGE */
 
 window.addEventListener("pagehide", () => {
+
     backgroundMusic.pause();
+
     backgroundMusic.currentTime = 0;
+
 });
 
-/* STOP MUSIC WHEN PAGE IS HIDDEN BEFORE CHOOSING */
+/* VISIBILITY HANDLING */
 
 document.addEventListener("visibilitychange", () => {
+
     if (document.hidden && !musicChoiceMade) {
+
         backgroundMusic.pause();
+
         backgroundMusic.currentTime = 0;
+
     }
+
 });
-
-/* 07. RETURN TO INDEX WHEN PAGE IS RELOADED */
-
-(function () {
-    const navigationEntry = performance.getEntriesByType("navigation")[0];
-
-    if (navigationEntry && navigationEntry.type === "reload") {
-        window.location.replace("index.html");
-    }
-})();
 
 </script>
 
