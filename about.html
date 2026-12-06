@@ -2022,6 +2022,16 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 
+/* 07. RETURN TO INDEX WHEN PAGE IS RELOADED */
+
+(function () {
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+
+    if (navigationEntry && navigationEntry.type === "reload") {
+        window.location.replace("index.html");
+    }
+})();
+
 </script>
 
 </body>
