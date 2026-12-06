@@ -1849,16 +1849,66 @@ section {
     outline-offset: 5px;
 }
 
+
 /* FOOTER */
 
-footer {
+.footer {
+    position: relative;
+    padding: 35px 20px;
+    margin-top: 60px;
     text-align: center;
-    padding: 25px 0;
-    color: #648099;
-    font-size: 11px;
+    background: rgba(4, 19, 38, .65);
+    border-top: 1px solid var(--border);
 }
 
-footer span { color: var(--cyan); }
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.footer-credit {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.footer-name {
+    color: var(--cyan);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.footer-name:hover {
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: var(--text-secondary);
+    opacity: .75;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .footer {
+        padding: 30px 15px;
+        margin-top: 40px;
+    }
+
+    .footer-credit {
+        font-size: 12px;
+    }
+
+    .footer-copyright {
+        font-size: 11px;
+    }
+
+}
+
 
 /* REVEAL ANIMATION */
 
