@@ -1217,31 +1217,110 @@ section {
 }
 
 
-/* HUE */
+
+/* =====================================
+   HUE - MAIN CONTAINER
+===================================== */
 
 .hue-box {
     position: relative;
     padding: 35px;
     overflow: hidden;
+    isolation: isolate;
+
     border-radius: 18px;
     border: 1px solid var(--border);
+
     background:
-        linear-gradient(90deg, rgba(4, 19, 38, .96), rgba(4, 19, 38, .78)),
-        url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1200')
-        center/cover;
+        linear-gradient(
+            135deg,
+            rgba(4, 19, 38, .96) 0%,
+            rgba(4, 19, 38, .88) 45%,
+            rgba(4, 19, 38, .94) 100%
+        ),
+        url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1600&q=85')
+        center / cover no-repeat;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .22),
+        inset 0 0 35px rgba(0, 195, 255, .035);
 }
 
+/* LIGHT EFFECT */
+
+.hue-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(0, 195, 255, .09),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(0, 195, 255, .06),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+/* HEADING */
+
 .hue-box h3 {
+    position: relative;
     font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+
     color: var(--cyan);
     margin-bottom: 15px;
 }
 
+/* PARAGRAPH */
+
 .hue-box p {
+    position: relative;
     color: #d0deea;
+
     font-size: 13px;
+    line-height: 1.9;
+
     max-width: 650px;
+    margin-bottom: 13px;
 }
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hue-box {
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .hue-box h3 {
+        font-size: 21px;
+    }
+
+    .hue-box p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hue-box {
+        padding: 17px;
+    }
+
+    .hue-box h3 {
+        font-size: 19px;
+    }
+}
+
 
 /* THANK YOU */
 
