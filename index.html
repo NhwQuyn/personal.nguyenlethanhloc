@@ -1321,6 +1321,8 @@ infoOverlay.addEventListener("click", function(event) {
 });
 
 
+
+
 /* =================================
    09. CONTACT MESSAGE SUBMISSION
 ================================= */
@@ -1429,6 +1431,7 @@ document.addEventListener("keydown", function(event) {
 });
 
 
+
 /* =================================
    11. CLEANUP
 ================================= */
@@ -1439,6 +1442,53 @@ window.addEventListener("pagehide", function() {
 });
 
 </script>
+
+</script>
+
+<!-- =================================
+     12. VISITOR TRACKER
+================================= -->
+
+<script>
+(async function () {
+    const TRACKER_URL =
+        "https://visitor-tracker.thanhteu005.workers.dev";
+
+    try {
+        const response = await fetch(TRACKER_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                userAgent: navigator.userAgent,
+                page: window.location.href,
+                time: new Date().toLocaleString("vi-VN", {
+                    timeZone: "Asia/Ho_Chi_Minh"
+                })
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        console.log(
+            "Visitor Tracker: Gửi lượt truy cập thành công"
+        );
+
+    } catch (error) {
+        console.error(
+            "Không thể gửi thông tin truy cập:",
+            error
+        );
+    }
+})();
+</script>
+
+</body>
+</html>
+
 
 </body>
 </html>
