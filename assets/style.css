@@ -1218,107 +1218,305 @@ section {
 
 
 
+
 /* =====================================
-   HUE - MAIN CONTAINER
+   MY HOMETOWN - HUE
 ===================================== */
 
 .hue-box {
     position: relative;
     padding: 35px;
     overflow: hidden;
-    isolation: isolate;
-
     border-radius: 18px;
     border: 1px solid var(--border);
-
     background:
         linear-gradient(
             135deg,
-            rgba(4, 19, 38, .96) 0%,
-            rgba(4, 19, 38, .88) 45%,
-            rgba(4, 19, 38, .94) 100%
-        ),
-        url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1600&q=85')
-        center / cover no-repeat;
-
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, .22),
-        inset 0 0 35px rgba(0, 195, 255, .035);
-}
-
-/* LIGHT EFFECT */
-
-.hue-box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background:
-        radial-gradient(
-            circle at 10% 5%,
-            rgba(0, 195, 255, .09),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 90% 90%,
-            rgba(0, 195, 255, .06),
-            transparent 35%
+            rgba(4, 19, 38, .98),
+            rgba(5, 27, 48, .96)
         );
-
-    pointer-events: none;
 }
 
-/* HEADING */
+/* HEADER */
 
-.hue-box h3 {
-    position: relative;
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.4;
+.hue-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 25px;
+}
 
+.hue-location-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--cyan);
-    margin-bottom: 15px;
+    font-size: 23px;
+    background: rgba(0, 200, 255, .09);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
-/* PARAGRAPH */
+.hue-header h3 {
+    color: var(--cyan);
+    font-size: 23px;
+    margin-bottom: 6px;
+}
 
-.hue-box p {
-    position: relative;
-    color: #d0deea;
+.hue-header span {
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 
-    font-size: 13px;
+/* INTRODUCTION */
+
+.hue-intro p,
+.hue-topic p,
+.hue-personal p,
+.hue-visit p {
+    color: var(--text-secondary);
+    font-size: 15px;
     line-height: 1.9;
-
-    max-width: 650px;
+    text-align: justify;
     margin-bottom: 13px;
+}
+
+/* TOPIC */
+
+.hue-topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: rgba(0, 200, 255, .035);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s ease;
+}
+
+.hue-topic:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 200, 255, .5);
+    background: rgba(0, 200, 255, .065);
+}
+
+.hue-topic-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 18px;
+    background: rgba(0, 200, 255, .09);
+    border-radius: 12px;
+}
+
+.hue-topic-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.hue-topic h4,
+.hue-personal h4,
+.hue-visit h4 {
+    color: var(--cyan);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 11px;
+    letter-spacing: .5px;
+}
+
+.hue-topic p:last-child,
+.hue-personal p:last-child,
+.hue-visit p:last-child {
+    margin-bottom: 0;
+}
+
+/* DIVIDER */
+
+.hue-divider {
+    width: 100%;
+    height: 1px;
+    margin: 28px 0;
+    background: var(--border);
+}
+
+/* PERSONAL VIEW */
+
+.hue-personal {
+    padding: 5px 0;
+}
+
+.hue-personal-heading,
+.hue-visit-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.hue-personal-heading i,
+.hue-visit-heading i {
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+.hue-personal-heading h4,
+.hue-visit-heading h4 {
+    margin: 0;
+}
+
+/* VISIT HUE */
+
+.hue-visit {
+    padding: 25px;
+    background: rgba(0, 200, 255, .045);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.hue-visit-ending {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.hue-visit-ending i {
+    color: var(--cyan);
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.hue-visit-ending strong {
+    color: var(--cyan);
+    font-size: 21px;
+    letter-spacing: .5px;
+}
+
+.hue-visit-ending span {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* FINAL QUOTE */
+
+.hue-quote {
+    position: relative;
+    margin-top: 28px;
+    padding: 23px;
+    background: rgba(0, 200, 255, .055);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 13px 13px 0;
+}
+
+.hue-quote i {
+    color: var(--cyan);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.hue-quote p {
+    color: var(--cyan);
+    font-size: 16px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* ANIMATION */
+
+.hue-topic,
+.hue-location-icon,
+.hue-visit,
+.hue-quote {
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        background .3s ease;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+
     .hue-box {
-        padding: 22px;
-        border-radius: 15px;
+        padding: 21px 15px;
+        border-radius: 14px;
     }
 
-    .hue-box h3 {
-        font-size: 21px;
+    .hue-header {
+        gap: 13px;
     }
 
-    .hue-box p {
-        font-size: 13px;
-    }
-}
-
-@media (max-width: 480px) {
-    .hue-box {
-        padding: 17px;
+    .hue-location-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
     }
 
-    .hue-box h3 {
+    .hue-header h3 {
+        font-size: 20px;
+    }
+
+    .hue-header span {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .hue-intro p,
+    .hue-topic p,
+    .hue-personal p,
+    .hue-visit p {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .hue-topic {
+        gap: 12px;
+        padding: 15px 12px;
+    }
+
+    .hue-topic-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 16px;
+    }
+
+    .hue-topic h4,
+    .hue-personal h4,
+    .hue-visit h4 {
+        font-size: 15px;
+    }
+
+    .hue-visit {
+        padding: 19px 15px;
+    }
+
+    .hue-visit-ending strong {
         font-size: 19px;
     }
+
+    .hue-quote {
+        padding: 18px;
+    }
+
+    .hue-quote p {
+        font-size: 15px;
+    }
+
 }
 
 
