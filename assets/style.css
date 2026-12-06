@@ -1564,41 +1564,254 @@ section {
 }
 
 
-/* THANK YOU */
+
+/* =================================
+   THANK YOU SECTION
+================================= */
 
 .thank-you {
+    position: relative;
     text-align: center;
-    padding: 100px 20px;
-    border: none;
-    scroll-margin-top: 25px;
+    padding: 65px 25px;
+    overflow: hidden;
 }
 
-.thank-you .thank-icon {
-    font-size: 35px;
+/* HEART ICON */
+
+.thank-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(0, 210, 255, .08);
+    border: 1px solid var(--border);
+
     color: var(--cyan);
-    margin-bottom: 25px;
+    font-size: 25px;
+
+    box-shadow: 0 0 25px rgba(0, 210, 255, .08);
 }
+
+/* SECTION LABEL */
+
+.thank-you .section-label {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+/* THANK YOU TITLE */
 
 .thank-you h2 {
-    font-size: clamp(27px, 4vw, 43px);
-    font-weight: 900;
-    margin-bottom: 15px;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.35;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--text);
 }
 
-.thank-you h2 span { color: var(--cyan); }
-
-.thank-you p {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0 auto 25px;
-    max-width: 550px;
+.thank-you h2 span {
+    color: var(--cyan);
 }
 
-.thank-you small {
-    color: #54728d;
+/* DESCRIPTION */
+
+.thank-you > p:not(.section-label) {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+}
+
+
+/* =================================
+   CONTACT ME
+================================= */
+
+.thank-contact {
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto 35px;
+}
+
+.thank-contact-heading {
+    margin-bottom: 22px;
+}
+
+.thank-contact-heading > span {
+    display: block;
     font-size: 10px;
     letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 9px;
 }
+
+.thank-contact-heading h3 {
+    font-size: 23px;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+
+.thank-contact-heading h3 span {
+    color: var(--cyan);
+}
+
+
+/* =================================
+   SOCIAL ICONS
+================================= */
+
+.thank-social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.thank-social-links a {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--cyan);
+    font-size: 22px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    text-decoration: none;
+    transition: .35s;
+}
+
+.thank-social-links a:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+
+    background: rgba(0, 210, 255, .08);
+
+    box-shadow:
+        0 5px 20px rgba(0, 210, 255, .15);
+}
+
+
+/* =================================
+   BACK TO HOMEPAGE
+================================= */
+
+.back-home-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 24px;
+
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    transition: .35s;
+}
+
+.back-home-btn:hover {
+    background: rgba(0, 210, 255, .08);
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 18px rgba(0, 210, 255, .1);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.thank-you small {
+    display: block;
+    margin-top: 25px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =================================
+   RESPONSIVE MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .thank-you {
+        padding: 50px 18px;
+    }
+
+    .thank-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .thank-you h2 {
+        font-size: 30px;
+    }
+
+    .thank-you > p:not(.section-label) {
+        font-size: 13px;
+    }
+
+    .thank-contact {
+        margin: 35px auto 30px;
+    }
+
+    .thank-contact-heading h3 {
+        font-size: 21px;
+    }
+
+    .thank-social-links {
+        gap: 15px;
+    }
+
+    .thank-social-links a {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .back-home-btn {
+        padding: 12px 20px;
+        font-size: 10px;
+    }
+
+    .thank-you small {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+}
+
 
 /* BACK TO HOMEPAGE FRAME */
 
