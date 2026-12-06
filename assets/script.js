@@ -94,77 +94,85 @@ const activeObserver = new IntersectionObserver(
 sections.forEach(section => activeObserver.observe(section));
 
 
-// ==========================================
-// 05. BANKING COPY
-// ==========================================
 
-const copyBankingBtn = document.getElementById("copyBankingBtn");
-const bankingCopyStatus = document.getElementById("bankingCopyStatus");
+/* ================================
+   05. BANKING COPY SYSTEM
+================================ */
 
-const bankingAccountNumber =
-    document.getElementById("bankingAccountNumber").textContent.trim();
+function setupBankingCopy(
+    buttonId,
+    accountId,
+    holderId,
+    statusId
+) {
 
-const bankingAccountHolder =
-    document.getElementById("bankingAccountHolder").textContent.trim();
+    const button = document.getElementById(buttonId);
+    const account = document.getElementById(accountId);
+    const holder = document.getElementById(holderId);
+    const status = document.getElementById(statusId);
 
-const bankingText =
-    "STK: " + bankingAccountNumber + "\n" +
-    "CTK: " + bankingAccountHolder;
+    if (!button || !account || !holder || !status) return;
 
-async function copyBankingInformation() {
-    try {
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(bankingText);
-        } else {
-            const temporaryInput = document.createElement("textarea");
+    button.addEventListener("click", async function () {
 
-            temporaryInput.value = bankingText;
-            temporaryInput.setAttribute("readonly", "");
+        const accountNumber = account.textContent.trim();
+        const accountHolder = holder.textContent.trim();
 
-            temporaryInput.style.position = "fixed";
-            temporaryInput.style.opacity = "0";
-            temporaryInput.style.pointerEvents = "none";
-
-            document.body.appendChild(temporaryInput);
-
-            temporaryInput.select();
-            temporaryInput.setSelectionRange(
-                0,
-                temporaryInput.value.length
-            );
-
-            const copied = document.execCommand("copy");
-
-            temporaryInput.remove();
-
-            if (!copied) {
-                throw new Error("Clipboard copy failed");
-            }
+        if (
+            !accountNumber ||
+            !accountHolder ||
+            accountNumber.startsWith("YOUR_")
+        ) {
+            status.textContent = "VUI LÒNG CẬP NHẬT THÔNG TIN!";
+            return;
         }
 
-        copyBankingBtn.classList.add("copied");
+        const copyText =
+            `STK: ${accountNumber}\nCTK: ${accountHolder}`;
 
-        copyBankingBtn.innerHTML =
-            '<i class="fa-solid fa-check"></i><span>ĐÃ SAO CHÉP</span>';
+        try {
 
-        bankingCopyStatus.textContent =
-            "Đã sao chép STK và tên chủ tài khoản.";
+            await navigator.clipboard.writeText(copyText);
 
-    } catch (error) {
-        copyBankingBtn.classList.remove("copied");
+            status.textContent = "ĐÃ SAO CHÉP THÀNH CÔNG!";
+            button.classList.add("copied");
 
-        copyBankingBtn.innerHTML =
-            '<i class="fa-regular fa-copy"></i><span>SAO CHÉP</span>';
+        } catch (error) {
 
-        bankingCopyStatus.textContent =
-            "Không thể tự động sao chép. Vui lòng thử lại trên trình duyệt.";
+            status.textContent = "KHÔNG THỂ SAO CHÉP!";
 
-        console.error("Banking copy error:", error);
-    }
+        }
+
+        setTimeout(() => {
+
+            status.textContent = "";
+            button.classList.remove("copied");
+
+        }, 2500);
+
+    });
+
 }
 
-copyBankingBtn.addEventListener("click", copyBankingInformation);
 
+// VIETCOMBANK
+
+setupBankingCopy(
+    "copyBankingBtn",
+    "bankingAccountNumber",
+    "bankingAccountHolder",
+    "bankingCopyStatus"
+);
+
+
+// MB BANK
+
+setupBankingCopy(
+    "copyMBBankingBtn",
+    "mbBankAccountNumber",
+    "mbBankAccountHolder",
+    "mbBankingCopyStatus"
+);
 
 // ==========================================
 // 06. INTERACTIVE PROFILE IMAGES
