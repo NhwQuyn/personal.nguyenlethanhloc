@@ -810,8 +810,6 @@ footer p {
         </svg>
     </button>
 
-    <!-- CONTACT ICON -->
-
     <button class="info-icon" type="button"
         data-info="contact" aria-label="Contact"
         title="Contact">
@@ -869,7 +867,6 @@ footer p {
                         required></textarea>
                 </div>
 
-                <!-- Trường chống spam tự động -->
                 <div class="contact-honeypot" aria-hidden="true">
                     <label for="contactWebsite">Website</label>
                     <input
@@ -936,6 +933,8 @@ footer p {
     <p>PERSONAL PROFILE</p>
 </footer>
 
+<!-- INDEX PAGE MUSIC -->
+
 <audio id="background-music" loop preload="auto">
     <source src="https://files.catbox.moe/3djkmc.mp3"
         type="audio/mpeg">
@@ -948,26 +947,41 @@ footer p {
 ================================= */
 
 const music = document.getElementById("background-music");
+
 music.volume = 0.7;
+music.loop = true;
+
+let musicStarted = false;
 
 async function startMusic() {
-    if (!music.paused) return;
+    if (musicStarted || !music.paused) return;
 
     try {
         await music.play();
+        musicStarted = true;
 
         document.removeEventListener("click", startMusic);
         document.removeEventListener("touchstart", startMusic);
         document.removeEventListener("pointerdown", startMusic);
+
     } catch (error) {
-        console.log("Trình duyệt yêu cầu thao tác để phát nhạc.");
+        console.log("Trình duyệt đã chặn tự động phát nhạc.");
     }
 }
 
+/* Thử tự động phát khi truy cập */
 startMusic();
+
+/* Thử lại khi người dùng tương tác nếu autoplay bị chặn */
 document.addEventListener("click", startMusic);
 document.addEventListener("touchstart", startMusic, { passive: true });
 document.addEventListener("pointerdown", startMusic);
+
+/* Dừng nhạc khi rời khỏi index.html */
+window.addEventListener("pagehide", function() {
+    music.pause();
+    music.currentTime = 0;
+});
 
 
 /* =================================
@@ -1047,14 +1061,16 @@ function updateClock() {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
-        year: "numeric"
+        year: "numeric",
+        timeZone: "Asia/Ho_Chi_Minh"
     });
 
     timeElement.textContent = now.toLocaleTimeString("vi-VN", {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
-        hour12: false
+        hour12: false,
+        timeZone: "Asia/Ho_Chi_Minh"
     });
 }
 
@@ -1321,19 +1337,12 @@ infoOverlay.addEventListener("click", function(event) {
 });
 
 
-
-
 /* =================================
    09. CONTACT MESSAGE SUBMISSION
 ================================= */
 
-/*
-  Thay URL bên dưới bằng URL Cloudflare Worker
-  sau khi bạn triển khai máy chủ.
-*/
-
 const CONTACT_API =
-    "https://himawari.thanhteu005.workers.dev/api/contact";
+    "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/api/contact";
 
 const contactForm = document.getElementById("contactForm");
 
@@ -1356,6 +1365,12 @@ contactForm.addEventListener("submit", async function(event) {
 
     if (name.length > 80 || message.length > 2000) {
         status.textContent = "Your message is too long.";
+        status.className = "contact-status error";
+        return;
+    }
+
+    if (website) {
+        status.textContent = "Your message could not be submitted.";
         status.className = "contact-status error";
         return;
     }
@@ -1431,7 +1446,6 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-
 /* =================================
    11. CLEANUP
 ================================= */
@@ -1439,56 +1453,41 @@ document.addEventListener("keydown", function(event) {
 window.addEventListener("pagehide", function() {
     stopClock();
     stopBirthdayCountdown();
+    music.pause();
+    music.currentTime = 0;
 });
 
 </script>
 
-</script>
-
-<!-- =================================
-     12. VISITOR TRACKER
-================================= -->
+<!-- VISITOR TRACKER -->
 
 <script>
 (async function () {
-    const TRACKER_URL =
-        "https://visitor-tracker.thanhteu005.workers.dev";
-
     try {
-        const response = await fetch(TRACKER_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                userAgent: navigator.userAgent,
-                page: window.location.href,
-                time: new Date().toLocaleString("vi-VN", {
-                    timeZone: "Asia/Ho_Chi_Minh"
+        await fetch(
+            "https://visitor-tracker.thanhteu005.workers.dev",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    userAgent: navigator.userAgent,
+                    page: window.location.href,
+                    time: new Date().toLocaleString("vi-VN", {
+                        timeZone: "Asia/Ho_Chi_Minh"
+                    })
                 })
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("HTTP " + response.status);
-        }
-
-        console.log(
-            "Visitor Tracker: Gửi lượt truy cập thành công"
+            }
         );
-
     } catch (error) {
         console.error(
-            "Không thể gửi thông tin truy cập:",
+            "Không thể gửi thông tin truy cập",
             error
         );
     }
 })();
 </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
