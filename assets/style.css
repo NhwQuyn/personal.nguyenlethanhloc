@@ -586,7 +586,40 @@ section {
 }
 
 
-/* MY GOALS */
+/* GOALS */
+
+.goals-list {
+    display: grid;
+    gap: 13px;
+}
+
+.goal-item {
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.goal-item i {
+    color: var(--cyan);
+    font-size: 19px;
+    margin-top: 3px;
+}
+
+.goal-item h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.goal-item p {
+    color: var(--muted);
+    font-size: 12px;
+} 
+
+/* MY GOALS - MY VISION & FUTURE */
 
 .vision-card {
     position: relative;
@@ -623,8 +656,6 @@ section {
     );
 }
 
-/* CARD HEADER */
-
 .vision-card-header {
     display: flex;
     align-items: center;
@@ -652,8 +683,6 @@ section {
     font-size: 22px;
 }
 
-/* CONTENT */
-
 .vision-content p {
     color: rgba(255, 255, 255, 0.78);
     font-size: 15px;
@@ -666,8 +695,6 @@ section {
 .vision-content p:last-child {
     margin-bottom: 0;
 }
-
-/* CLOSING QUOTE */
 
 .vision-quote {
     margin-top: 32px;
@@ -698,7 +725,7 @@ section {
     margin-top: 10px;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 768px) {
 
@@ -731,6 +758,7 @@ section {
         letter-spacing: 1px;
     }
 }
+
 
 
 /* BANKING */
