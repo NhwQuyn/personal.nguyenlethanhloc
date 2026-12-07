@@ -314,6 +314,186 @@ header {
     margin-top: 8px;
     line-height: 1.8;
 }
+/* CLOCK DESIGN */
+
+.clock-container {
+    width: 100%;
+    padding: 25px 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(10,39,66,.85),
+        rgba(4,19,38,.98)
+    );
+    border: 1px solid rgba(113,213,255,.22);
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(0,125,187,.12);
+}
+
+.clock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clock-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.clock-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #76E6B0;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.clock-live span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #76E6B0;
+    box-shadow: 0 0 9px #76E6B0;
+}
+
+.clock-icon {
+    margin: 23px auto 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.hourglass-animation {
+    width: 48px;
+    height: 58px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: center;
+    animation: hourglass-rotate 4s ease-in-out infinite;
+}
+
+.sand-top {
+    fill: var(--cyan);
+    stroke: none;
+    transform-origin: center;
+    animation: sand-empty 4s linear infinite;
+}
+
+.sand-stream {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+    animation: sand-flow .45s linear infinite;
+}
+
+.sand-bottom {
+    fill: var(--cyan);
+    stroke: none;
+    transform-origin: center;
+    animation: sand-fill 4s linear infinite;
+}
+
+@keyframes hourglass-rotate {
+    0%, 40% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(180deg);
+    }
+
+    90% {
+        transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sand-empty {
+    0% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+    40% {
+        opacity: .15;
+        transform: scaleY(.1);
+    }
+
+    50%, 100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes sand-flow {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -7;
+    }
+}
+
+@keyframes sand-fill {
+    0% {
+        transform: scaleY(.1);
+    }
+
+    40% {
+        transform: scaleY(1);
+    }
+
+    50%, 100% {
+        transform: scaleY(.1);
+    }
+}
+
+.clock-date {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: capitalize;
+    margin-bottom: 12px;
+}
+
+.clock-time {
+    color: var(--white);
+    font-size: clamp(32px, 9vw, 43px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgba(113,213,255,.25);
+}
+
+.clock-location {
+    margin-top: 16px;
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.clock-divider {
+    height: 1px;
+    margin: 20px 0 13px;
+    background: rgba(113,213,255,.15);
+}
+
+.clock-description {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
 
 /* BIRTHDAY */
 
@@ -1036,43 +1216,103 @@ let clockInterval = null;
 
 function getClockHTML() {
     return `
-        <div class="info-main-icon">
-            <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 7v5l3 2"></path>
-            </svg>
+        <div class="clock-container">
+
+            <div class="clock-header">
+                <span class="clock-label">LOCAL TIME</span>
+
+                <span class="clock-live">
+                    <span></span> LIVE
+                </span>
+            </div>
+
+            <div class="clock-icon">
+
+                <svg
+                    class="hourglass-animation"
+                    viewBox="0 0 64 76"
+                    aria-label="Animated hourglass"
+                    role="img"
+                >
+
+                    <path class="glass-frame" d="
+                        M12 5 H52
+                        M12 71 H52
+                        M15 5
+                        C15 21 29 24 32 38
+                        C35 24 49 21 49 5
+                        M15 71
+                        C15 55 29 52 32 38
+                        C35 52 49 55 49 71
+                    "/>
+
+                    <path
+                        class="sand-top"
+                        d="M20 14 H44 L32 35 Z"
+                    />
+
+                    <path
+                        class="sand-stream"
+                        d="M32 35 V48"
+                    />
+
+                    <path
+                        class="sand-bottom"
+                        d="M32 41 L20 63 H44 Z"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div id="clockDate" class="clock-date"></div>
+
+            <div id="clockTime" class="clock-time">
+                00:00:00
+            </div>
+
+            <div class="clock-location">
+                HUẾ, VIỆT NAM
+            </div>
+
+            <div class="clock-divider"></div>
+
+            <p class="clock-description">
+                CURRENT DATE & TIME · GMT+7
+            </p>
+
         </div>
-
-        <div id="clockDate" class="info-value"></div>
-        <div id="clockTime" class="info-value"></div>
-
-        <p class="info-description">LOCAL DATE AND TIME</p>
     `;
 }
 
 function updateClock() {
-    const dateElement = document.getElementById("clockDate");
-    const timeElement = document.getElementById("clockTime");
+    const dateElement =
+        document.getElementById("clockDate");
+
+    const timeElement =
+        document.getElementById("clockTime");
 
     if (!dateElement || !timeElement) return;
 
     const now = new Date();
 
-    dateElement.textContent = now.toLocaleDateString("vi-VN", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        timeZone: "Asia/Ho_Chi_Minh"
-    });
+    dateElement.textContent =
+        now.toLocaleDateString("vi-VN", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            timeZone: "Asia/Ho_Chi_Minh"
+        });
 
-    timeElement.textContent = now.toLocaleTimeString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-        timeZone: "Asia/Ho_Chi_Minh"
-    });
+    timeElement.textContent =
+        now.toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+            timeZone: "Asia/Ho_Chi_Minh"
+        });
 }
 
 function stopClock() {
@@ -1081,8 +1321,6 @@ function stopClock() {
         clockInterval = null;
     }
 }
-
-
 /* =================================
    05. BIRTHDAY COUNTDOWN
 ================================= */
